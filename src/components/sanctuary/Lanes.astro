@@ -1,0 +1,219 @@
+---
+import Tabs from '../Tabs.astro';
+
+interface Step {
+  lane: number;
+  row: number;
+  title: string;
+  date: string;
+  critical?: boolean;
+}
+const steps: Step[] = [
+  { lane: 0, row: 0, title: 'Deposit requested', date: '10 Jan' },
+  {
+    lane: 2,
+    row: 1,
+    title: 'Refusal, floor damage',
+    date: '24 Feb',
+    critical: true,
+  },
+  { lane: 2, row: 2, title: 'Photos of the floor', date: '24 Feb' },
+  {
+    lane: 0,
+    row: 3,
+    title: 'Reply with handover record',
+    date: '10 Mar',
+    critical: true,
+  },
+  { lane: 1, row: 4, title: 'Claim received', date: '2 Apr' },
+  { lane: 1, row: 5, title: 'Hearing set', date: '20 Apr', critical: true },
+  {
+    lane: 3,
+    row: 6,
+    title: 'Expert on the floor',
+    date: '8 May',
+    critical: true,
+  },
+];
+const x = (s: Step) => 12.5 + 25 * s.lane;
+const y = (s: Step) => +(7 + 14.3 * s.row).toFixed(2);
+const links: [from: number, to: number, critical?: boolean][] = [
+  [0, 1],
+  [1, 2],
+  [1, 3, true],
+  [3, 4],
+  [4, 5],
+  [3, 5, true],
+  [5, 6, true],
+];
+const curve = (a: Step, b: Step) => {
+  const mid = (y(a) + y(b)) / 2;
+  return `M${x(a)} ${y(a)}C${x(a)} ${mid} ${x(b)} ${mid} ${x(b)} ${y(b)}`;
+};
+---
+
+<div class="w-lane">
+  <div class="act">
+    <Tabs
+      scope="w-lane"
+      items={[
+        { id: 'sa1', label: 'Everything' },
+        { id: 'sa2', label: 'Only what’s critical' },
+      ]}
+    />
+  </div>
+  <div class="lanes">
+    <div class="lh">
+      <span class="l0">You</span>
+      <span class="l1">Court</span>
+      <span class="l2">Other side</span>
+      <span class="l3">Third parties</span>
+    </div>
+    <div class="lg0">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {links.map(([a, b, c]) => (
+          <path class={c ? 'c' : undefined} d={curve(steps[a]!, steps[b]!)} />
+        ))}
+      </svg>
+      {steps.map((s) => (
+        <div
+          class:list={['gn', `l${s.lane}`, s.critical && 'c']}
+          style={`left:${x(s)}%;top:${y(s)}%`}
+        >
+          <b>{s.title}</b>
+          <small>{s.date}</small>
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="cap">
+    An invented dispute about a rental deposit. Every example on this page
+    belongs to it.
+  </p>
+</div>
+
+<style is:global>
+  .w-lane .act {
+    margin-top: 2.25rem;
+  }
+  .w-lane .lanes {
+    max-width: 1040px;
+    margin: 2.5rem auto 0;
+    background: #eef2f4;
+    border-radius: 28px;
+    padding: 1.5rem 1.5rem 2rem;
+  }
+  .w-lane .lh {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    font-weight: 600;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #d3dce0;
+  }
+  .w-lane .lh span::before {
+    content: '';
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lc);
+    margin-right: 0.5rem;
+  }
+  .w-lane .l0 {
+    --lc: #1b7a4b;
+  }
+  .w-lane .l1 {
+    --lc: #1665a8;
+  }
+  .w-lane .l2 {
+    --lc: #b3261e;
+  }
+  .w-lane .l3 {
+    --lc: #8a5f00;
+  }
+  .w-lane .lg0 {
+    position: relative;
+    height: 620px;
+    margin-top: 1rem;
+  }
+  .w-lane .lg0 svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .w-lane .lg0 path {
+    fill: none;
+    stroke: #aab8be;
+    stroke-width: 1.75;
+    vector-effect: non-scaling-stroke;
+    transition: opacity 0.3s;
+  }
+  .w-lane .gn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.05rem 1rem 0.75rem;
+    box-shadow:
+      0 8px 18px -8px rgb(20 40 50 / 0.35),
+      inset 0 5px 0 var(--lc);
+    transition: opacity 0.3s;
+  }
+  .w-lane .gn b {
+    display: block;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .w-lane .gn small {
+    font-size: 0.9375rem;
+    color: var(--mute);
+  }
+  .w-lane:has(#sa2:checked) .gn:not(.c) {
+    opacity: 0.16;
+  }
+  .w-lane:has(#sa2:checked) path:not(.c) {
+    opacity: 0.2;
+  }
+  .w-lane:has(#sa2:checked) path.c {
+    stroke: var(--sig);
+    stroke-width: 3;
+  }
+  .w-lane .cap {
+    text-align: center;
+    color: var(--mute);
+    margin-top: 1.2rem;
+  }
+  @media (max-width: 860px) {
+    .w-lane .tabs {
+      width: auto;
+    }
+    .w-lane .lanes {
+      padding: 1rem 0.4rem 1.2rem;
+      border-radius: 20px;
+    }
+    .w-lane .lh {
+      font-size: 0.75rem;
+    }
+    .w-lane .lh span::before {
+      display: block;
+      margin: 0 auto 0.3rem;
+    }
+    .w-lane .lg0 {
+      height: 560px;
+    }
+    .w-lane .gn {
+      width: 84px;
+      padding: 0.75rem 0.45rem 0.5rem;
+      border-radius: 9px;
+    }
+    .w-lane .gn b {
+      font-size: 0.75rem;
+    }
+    .w-lane .gn small {
+      font-size: 0.75rem;
+    }
+  }
+</style>
