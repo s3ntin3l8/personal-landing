@@ -1,0 +1,252 @@
+---
+import AppName from '../AppName.astro';
+import Feats from '../Feats.astro';
+import LandingFoot from '../LandingFoot.astro';
+import States from '../States.astro';
+
+// The chart is one week in hours (0 to 168). Today is hour 140 with 96% used,
+// so the quota resets 28 hours from now.
+const paces = [
+  { id: 'r1', label: 'Ease off', factor: 0.15 },
+  { id: 'r2', label: 'Half the pace', factor: 0.5 },
+  { id: 'r3', label: 'Keep going', factor: 1 },
+].map((p) => {
+  const rate = (96 / 140) * p.factor;
+  if (rate * 28 <= 4) {
+    const end = 96 + rate * 28;
+    return {
+      ...p,
+      head: 'You make it to the reset.',
+      say: `At this pace you land at ${end.toFixed(0)}%, just under the limit.`,
+      line: `M140 4L168 ${(100 - end).toFixed(2)}`,
+      gap: null,
+    };
+  }
+  const left = 4 / rate;
+  return {
+    ...p,
+    head: `${Math.round(28 - left)} hours without ChatGPT.`,
+    say: `96% used says little. What matters: you hit the limit in ${left.toFixed(0)} hours, and the quota returns in 28.`,
+    line: `M140 4L${(140 + left).toFixed(2)} 0`,
+    gap: {
+      left: (((140 + left) / 168) * 100).toFixed(2),
+      hours: Math.round(28 - left),
+    },
+  };
+});
+---
+
+<section class="dark rw" id="runway">
+  <AppName id="runway" />
+  <h2>
+    {paces.map((p) => (
+      <span data-on={p.id}>{p.head}</span>
+    ))}
+  </h2>
+  <p class="lede">
+    {paces.map((p) => (
+      <span data-on={p.id}>{p.say}</span>
+    ))}
+  </p>
+  <States scope="rw" ids={paces.map((p) => p.id)} />
+  <div class="seg">
+    {paces.map((p) => (
+      <Fragment>
+        <input
+          class="st"
+          type="radio"
+          name="rw"
+          id={p.id}
+          aria-label={p.label}
+          checked={p.id === 'r3'}
+        />
+        <label for={p.id}>{p.label}</label>
+      </Fragment>
+    ))}
+  </div>
+  <div class="panel">
+    <div class="chart">
+      <svg viewBox="0 0 168 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="lim" d="M0 0H168" />
+        <path class="area" d="M0 100L140 4V100Z" />
+        <path class="used" d="M0 100L140 4" />
+        {paces.map((p) => (
+          <path class="proj" data-on={p.id} d={p.line} />
+        ))}
+        <path class="now" d="M140 0V100" />
+      </svg>
+      {paces.map(
+        (p) =>
+          p.gap && (
+            <div class="gap" data-on={p.id} style={`left:${p.gap.left}%`}>
+              <b>{p.gap.hours} h</b>
+              <span>dry</span>
+            </div>
+          ),
+      )}
+      <em class="tl">limit</em>
+      <em class="tn">now, 96% used</em>
+    </div>
+    <div class="axis">
+      <span>week starts</span>
+      <span>quota resets</span>
+    </div>
+  </div>
+  <Feats
+    items={[
+      [
+        'Sixteen providers',
+        'Claude, ChatGPT, Gemini, Copilot, Ollama and more in one list.',
+      ],
+      [
+        'Trouble on top',
+        'Whatever is about to run out comes first, with the time it has left.',
+      ],
+      [
+        'Pace, not just percent',
+        'Each window shows where usage should be now and where it will land.',
+      ],
+    ]}
+  />
+  <LandingFoot id="runway" />
+</section>
+
+<style is:global>
+  .rw .seg {
+    display: flex;
+    width: max-content;
+    margin: 2.25rem auto 0;
+    background: #1d1d1f;
+    border-radius: 99px;
+    padding: 4px;
+  }
+  .rw .seg label {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.35rem;
+    border-radius: 99px;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      transform 0.1s;
+  }
+  .rw .seg label:active {
+    transform: scale(0.97);
+  }
+  .rw .seg input:checked + label {
+    background: #f5f5f7;
+    color: #000;
+  }
+  .rw .seg:has(:focus-visible) {
+    outline: 3px solid var(--sig);
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+  .rw .panel {
+    max-width: 1040px;
+    margin: 2.5rem auto 0;
+    background: #121214;
+    border-radius: 28px;
+    padding: 4rem 3rem 2rem;
+  }
+  .rw .chart {
+    position: relative;
+    height: 330px;
+  }
+  .rw .chart svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .rw .chart path {
+    vector-effect: non-scaling-stroke;
+    fill: none;
+    stroke: #f5f5f7;
+    stroke-width: 3;
+  }
+  .rw .chart .area {
+    fill: rgb(139 92 246 / 0.24);
+    stroke: none;
+  }
+  .rw .chart .used {
+    stroke: #a78bfa;
+  }
+  .rw .chart .proj {
+    stroke-dasharray: 3 6;
+  }
+  .rw .chart .now {
+    stroke-width: 1;
+  }
+  .rw .chart .lim {
+    stroke: #6e6e73;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+  }
+  .rw .chart em,
+  .rw .axis {
+    font-size: 0.9375rem;
+    color: #a1a1a6;
+  }
+  .rw .chart em {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .rw .chart .tl {
+    left: 0;
+    top: -1.8rem;
+  }
+  .rw .chart .tn {
+    right: 17.8%;
+    bottom: 0.6rem;
+    color: #f5f5f7;
+  }
+  .rw .axis {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 0.7rem;
+  }
+  .rw .gap {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    line-height: 1;
+    background: var(--sig);
+    color: #000;
+    border-radius: 0 14px 14px 0;
+  }
+  .rw .gap b {
+    font-size: clamp(1.05rem, 3vw, 2.6rem);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .rw .gap span {
+    margin-top: 0.3rem;
+  }
+  @media (max-width: 860px) {
+    .rw .seg label {
+      padding: 0 0.95rem;
+      font-size: 0.9375rem;
+    }
+    .rw .panel {
+      padding: 3.5rem 1.1rem 1.4rem;
+      border-radius: 22px;
+    }
+    .rw .chart {
+      height: 250px;
+    }
+    .rw .chart em,
+    .rw .axis {
+      font-size: 0.8125rem;
+    }
+    .rw .gap {
+      border-radius: 0 8px 8px 0;
+    }
+  }
+</style>

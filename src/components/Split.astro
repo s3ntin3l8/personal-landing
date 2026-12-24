@@ -1,0 +1,36 @@
+---
+// One claim beside one panel (default slot). `flip` puts the panel on the left.
+import Icon from './Icon.astro';
+interface Props {
+  id: string;
+  title: string;
+  lede: string;
+  points: { icon: string; title: string; text: string }[];
+  /** Section background: '', 'grey', 'dark', 'dark dk2', 'dark navy' ... */
+  tone?: string;
+  flip?: boolean;
+}
+const { id, title, lede, points, tone = '', flip = false } = Astro.props;
+---
+
+<section class:list={['sp', tone, flip && 'flip']} id={id}>
+  <div class="spl">
+    <div class="tx0">
+      <h2>{title}</h2>
+      <p class="lede">{lede}</p>
+      <ul class="pts">
+        {points.map((p) => (
+          <li>
+            <Icon name={p.icon} />
+            <p>
+              <b>{p.title}</b> {p.text}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="pn">
+      <slot />
+    </div>
+  </div>
+</section>

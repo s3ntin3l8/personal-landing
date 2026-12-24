@@ -1,26 +1,107 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Plate from '../components/Plate.astro';
-import Infra from '../components/Infra.astro';
-import About from '../components/About.astro';
+import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { projects } from '../data/projects';
+import Feats from '../components/Feats.astro';
+import Mullion from '../components/landing/Mullion.astro';
+import Pocket from '../components/landing/Pocket.astro';
+import Runway from '../components/landing/Runway.astro';
+import Branchdam from '../components/landing/Branchdam.astro';
+import Aerie from '../components/landing/Aerie.astro';
+import Sanctuary from '../components/landing/Sanctuary.astro';
+import portrait from '../assets/portrait.jpg';
+import { apps } from '../data/apps';
 ---
 
 <Base
-  title="Björn Hansen · A catalogue of self-hosted software"
-  description="Mullion, Pocket, Runway, branchDAM and Aerie: five self-hosted apps built by Björn Hansen, with specs, annotated screenshots and source on GitHub."
+  title="Björn Hansen: software for my own rack"
+  description="Six self-hosted tools by Björn Hansen: Mullion, Pocket, Runway, branchDAM, Aerie and Sanctuary. Open source, running on hardware at home."
 >
-  <Header />
+  <Nav
+    links={apps.map((a) => ({ href: `#${a.id}`, label: a.name }))}
+    source="https://github.com/s3ntin3l8"
+    sourceLabel="GitHub"
+  />
   <main>
-    <Hero />
-    {projects.map((project, i) => (
-      <Plate project={project} index={i} />
-    ))}
-    <Infra />
-    <About />
+    <header class="hero">
+      <h1>Software for my own rack.</h1>
+      <p class="lede">
+        Six self-hosted tools I wished existed, so I built them. Open source,
+        running on hardware at home.
+      </p>
+      <div class="rack">
+        <ul>
+          {apps.map((a) => (
+            <li>
+              <a class="u" href={`#${a.id}`}>
+                <img class="ic" src={a.logo.src} alt="" />
+                <b>{a.name}</b>
+                <span>{a.line}</span>
+                <em class={a.lamp}>{a.status}</em>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </header>
+    <Mullion />
+    <Pocket />
+    <Runway />
+    <Branchdam />
+    <Aerie />
+    <Sanctuary />
+    <section class="dark home" id="home">
+      <h2>All of it runs at home.</h2>
+      <p class="lede">Including this page.</p>
+      <Feats
+        items={[
+          [
+            'Around 65 stacks',
+            'Ansible and OpenTofu describe every host. Nothing is set up by hand twice.',
+          ],
+          [
+            'Signed images',
+            'Shared CI scans, builds and signs each release with Cosign.',
+          ],
+          [
+            'Built with agents',
+            'I work with Claude Code every day, which is why Mullion exists.',
+          ],
+        ]}
+      />
+    </section>
+    <section class="about" id="about">
+      <Picture
+        class="pic"
+        src={portrait}
+        widths={[480, 760, 1000]}
+        sizes="(max-width: 860px) 92vw, 430px"
+        formats={['webp']}
+        alt="Björn Hansen at his desk"
+      />
+      <div>
+        <h2>
+          Procurement by day.
+          <br />
+          Builder by night.
+        </h2>
+        <p>
+          I’m Björn, based near Ingolstadt, Germany. By day I manage procurement
+          for software and cloud programs at CARIAD, the Volkswagen Group’s
+          automotive software company. Before that I spent ten years at Audi,
+          partly in Changchun, China.
+        </p>
+        <p>
+          By night I build the tools I wish existed, host them myself and keep
+          them public.
+        </p>
+        <p class="links">
+          <a href="https://github.com/s3ntin3l8">GitHub</a>
+          <a href="https://www.linkedin.com/in/bjoernhansen">LinkedIn</a>
+        </p>
+      </div>
+    </section>
   </main>
   <Footer />
 </Base>

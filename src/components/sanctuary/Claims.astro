@@ -1,0 +1,79 @@
+---
+import Panel from '../Panel.astro';
+import Icon from '../Icon.astro';
+import Toggle from '../Toggle.astro';
+---
+
+<Panel theme="t-sa" class="w-truth">
+  <Fragment slot="bar">
+    <p class="kl">Truth map</p>
+    <p class="kl soft">2 claims</p>
+  </Fragment>
+  <div class="claim">
+    <p class="tag rd">Contested</p>
+    <h3>The tenant damaged the floor.</h3>
+    <p>
+      <Icon name="check" />
+      Photos of the floor<small>supports</small>
+    </p>
+    <p>
+      <Icon name="x" />
+      Handover record<small>against</small>
+    </p>
+    <p>
+      <Icon name="x" />
+      Expert on the floor<small>against</small>
+    </p>
+  </div>
+  <div class="claim est">
+    <p class="tag am no">Asserted</p>
+    <p class="tag gr yesd">Established</p>
+    <h3>The deposit was €2,400.</h3>
+    <p>
+      <Icon name="check" />
+      Deposit requested<small>supports</small>
+    </p>
+    <Toggle
+      id="sc"
+      off="Mark as established"
+      on="Established"
+      label="Claim established"
+    />
+  </div>
+</Panel>
+
+<style is:global>
+  .w-truth .claim {
+    background: var(--ps);
+    border-radius: 18px;
+    padding: 1.2rem 1.3rem;
+  }
+  .w-truth .claim + .claim {
+    margin-top: 0.9rem;
+  }
+  .w-truth .claim .tag {
+    background: #fff;
+  }
+  .w-truth .claim h3 {
+    margin: 0.6rem 0 0.5rem;
+  }
+  .w-truth .claim p:not(.tag) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.35rem;
+  }
+  .w-truth .claim p small {
+    margin-left: auto;
+    text-align: right;
+  }
+  .w-truth:has(#sc:checked) .no {
+    display: none;
+  }
+  .w-truth:has(#sc:checked) .yesd {
+    display: block;
+  }
+  .w-truth:has(#sc:checked) .go .yesd {
+    display: flex;
+  }
+</style>

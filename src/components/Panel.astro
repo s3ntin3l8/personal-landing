@@ -1,0 +1,24 @@
+---
+// A redrawn piece of an app. `theme` is t-mu, t-rw, t-bd, t-ae or t-sa (colours in site.css),
+// `class` the widget class its tabs and own CSS hang on. Slot "bar" is the top row.
+import Icon from './Icon.astro';
+interface Props {
+  theme: string;
+  class: string;
+  pill?: { icon: string; text: string; at?: 'p1' | 'p2' | 'p3' };
+}
+const { theme, class: cls, pill } = Astro.props;
+---
+
+<div class:list={['nv', theme, cls]}>
+  <div class="dbar">
+    <slot name="bar" />
+  </div>
+  <slot />
+  {pill && (
+    <span class:list={['pill', pill.at ?? 'p1']}>
+      <Icon name={pill.icon} />
+      {pill.text}
+    </span>
+  )}
+</div>

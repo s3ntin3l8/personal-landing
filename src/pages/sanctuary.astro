@@ -1,0 +1,195 @@
+---
+// Every example on this page belongs to one invented dispute about a rental deposit.
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AppName from '../components/AppName.astro';
+import Split from '../components/Split.astro';
+import More from '../components/More.astro';
+import Lanes from '../components/sanctuary/Lanes.astro';
+import Summaries from '../components/sanctuary/Summaries.astro';
+import Claims from '../components/sanctuary/Claims.astro';
+import Deadlines from '../components/sanctuary/Deadlines.astro';
+import Chat from '../components/sanctuary/Chat.astro';
+import { appById } from '../data/apps';
+
+const app = appById('sanctuary');
+---
+
+<Base title={`${app.name} · Björn Hansen`} description={app.description}>
+  <Nav
+    links={[
+      { href: '#s-sum', label: 'Summaries' },
+      { href: '#s-truth', label: 'Claims' },
+      { href: '#s-clock', label: 'Deadlines' },
+      { href: '#s-local', label: 'Privacy' },
+      { href: '#s-more', label: 'More' },
+    ]}
+    source={app.source}
+  />
+  <main>
+    <section class="khero">
+      <AppName id="sanctuary" />
+      <h1>
+        A legal case
+        <br />
+        you can see.
+      </h1>
+      <p class="lede">
+        Who wrote what to whom, in order. Not a folder full of PDFs.
+      </p>
+      <Lanes />
+    </section>
+    <Split
+      tone="grey"
+      id="s-sum"
+      title="Four pages of legalese. Three lines for you."
+      lede="Each document gets the same short summary, so you know what to do before you know every paragraph."
+      points={[
+        { icon: 'scale', title: 'What it means.', text: 'In plain words.' },
+        {
+          icon: 'list-checks',
+          title: 'What you have to do.',
+          text: 'And by when.',
+        },
+        {
+          icon: 'receipt',
+          title: 'What it costs.',
+          text: 'Fees are picked up while it reads.',
+        },
+      ]}
+    >
+      <Summaries />
+    </Split>
+    <Split
+      id="s-truth"
+      title={'They say so.\nBut is it true?'}
+      lede="Sanctuary collects every claim, and which documents back it up or contradict it."
+      points={[
+        {
+          icon: 'git-compare',
+          title: 'Contradictions stand out.',
+          text: 'When a new letter disputes something, the claim is marked contested.',
+        },
+        {
+          icon: 'quote',
+          title: 'Down to the sentence.',
+          text: 'Open a claim to read the passage it rests on.',
+        },
+        {
+          icon: 'gavel',
+          title: 'You have the last word.',
+          text: 'Only you can mark something as established.',
+        },
+      ]}
+      flip
+    >
+      <Claims />
+    </Split>
+    <Split
+      tone="grey"
+      id="s-clock"
+      title={'Every date.\nEvery euro.'}
+      lede="The two things you can’t afford to miss in a dispute."
+      points={[
+        {
+          icon: 'calendar-clock',
+          title: 'Deadlines, found for you.',
+          text: 'Taken from the letters, with a link back to the source.',
+        },
+        {
+          icon: 'landmark',
+          title: 'German fee rules.',
+          text: 'Knows the positions for lawyers and courts (RVG and GKG).',
+        },
+        {
+          icon: 'bell',
+          title: 'A warning in time.',
+          text: 'For dates coming up and bills that are overdue.',
+        },
+      ]}
+    >
+      <Deadlines />
+    </Split>
+    <Split
+      tone="dark"
+      id="s-local"
+      title={'Your case stays\nat home.'}
+      lede="The AI models run on your own hardware, and the app sends no usage data."
+      points={[
+        {
+          icon: 'mail',
+          title: 'Reads mail, never writes it.',
+          text: 'Gmail access is read-only.',
+        },
+        {
+          icon: 'lock',
+          title: 'Mail and keys, encrypted.',
+          text: 'For everything else, put the server on an encrypted disk.',
+        },
+        {
+          icon: 'plug',
+          title: 'Unless you decide otherwise.',
+          text: 'You can connect an outside AI. What it reads then leaves your machine.',
+        },
+      ]}
+      flip
+    >
+      <Chat />
+    </Split>
+    <More
+      id="sanctuary"
+      tone="grey"
+      anchor="s-more"
+      items={[
+        {
+          icon: 'scissors',
+          title: 'One scan, many letters',
+          text: 'Suggests where to cut a stack scanned in one go.',
+        },
+        {
+          icon: 'inbox',
+          title: 'A real inbox',
+          text: 'New documents wait until you’ve checked them.',
+        },
+        {
+          icon: 'search',
+          title: 'Search by meaning',
+          text: 'Finds the passage, even if you use other words.',
+        },
+        {
+          icon: 'calendar-days',
+          title: 'One timeline',
+          text: 'Every case in order, on one page.',
+        },
+        {
+          icon: 'users',
+          title: 'Who’s who',
+          text: 'People, offices and firms, collected from the letters.',
+        },
+        {
+          icon: 'flag',
+          title: 'Your gut feeling',
+          text: 'Flag a document as you read. The assistant takes it into account.',
+        },
+        {
+          icon: 'waypoints',
+          title: 'Through every court',
+          text: 'Follow a case from one court to the next.',
+        },
+        {
+          icon: 'sun-moon',
+          title: 'Light and dark',
+          text: 'For late evenings with the file.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'Python, FastAPI, React, Postgres'],
+        ['Runs on', 'Docker, with Ollama'],
+        ['Status', 'Pre-release'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,318 @@
+---
+import '@fontsource-variable/jost/wght.css';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AppName from '../components/AppName.astro';
+import Exploded from '../components/Exploded.astro';
+import Split from '../components/Split.astro';
+import Phones from '../components/Phones.astro';
+import More from '../components/More.astro';
+import Icon from '../components/Icon.astro';
+import Import from '../components/pocket/Import.astro';
+import Returns from '../components/pocket/Returns.astro';
+import Tax from '../components/pocket/Tax.astro';
+import { appById } from '../data/apps';
+import holdings from '../assets/captures/pocket/holdings-light-desktop.png';
+import holdingsPhone from '../assets/captures/pocket/holdings-light-mobile.png';
+import insightsPhone from '../assets/captures/pocket/insights-light-mobile.png';
+import taxPhone from '../assets/captures/pocket/tax-light-mobile.png';
+
+const app = appById('pocket');
+---
+
+<Base title="Pocket · Björn Hansen" description={app.description}>
+  <Nav
+    links={[
+      { href: '#k-import', label: 'Import' },
+      { href: '#k-returns', label: 'Returns' },
+      { href: '#k-tax', label: 'Tax' },
+      { href: '#k-ask', label: 'Ask' },
+      { href: '#k-more', label: 'More' },
+    ]}
+    source={app.source}
+  />
+  <main>
+    <section class="khero">
+      <AppName id="pocket" />
+      <h1>
+        Every asset.
+        <br />
+        One honest number.
+      </h1>
+      <p class="lede">
+        Stocks, funds, bonds, gold and cash, from every broker you use. On your
+        own server.
+      </p>
+      <Exploded
+        image={holdings}
+        class="lt"
+        parts={[
+          {
+            at: [1.6, 9.6, 27.2, 37.5],
+            z: 120,
+            title: 'One total',
+            text: 'Every depot, person and currency, added up. The gain says what it is measured against.',
+          },
+          {
+            at: [30.6, 34.1, 24.8, 27.3],
+            z: 200,
+            title: 'The holdings map',
+            text: 'Size is value, colour is gain or loss. You see your big bets at once.',
+          },
+          {
+            at: [71.2, 9.6, 27.2, 46.5],
+            z: 130,
+            title: 'Every depot',
+            text: 'Brokers, savings accounts, gold and funds, side by side.',
+          },
+          {
+            at: [1.6, 48.3, 27.2, 14.3],
+            z: 170,
+            title: 'Needs attention',
+            text: 'If a broker login expires, Pocket tells you.',
+          },
+        ]}
+      />
+    </section>
+
+    <Split
+      tone="grey"
+      id="k-import"
+      title={'Screenshot in.\nDraft out.'}
+      lede="Typing in trades is why portfolio trackers get abandoned. So don’t."
+      points={[
+        {
+          icon: 'camera',
+          title: 'Any screenshot.',
+          text: 'A vision model reads the order confirmation from your phone.',
+        },
+        {
+          icon: 'file-text',
+          title: 'Files it understands.',
+          text: 'Statements from DKB, Trade Republic, Interactive Brokers and Coinbase.',
+        },
+        {
+          icon: 'shield-check',
+          title: 'You have the last word.',
+          text: 'Screenshots and files always land as drafts until you confirm them.',
+        },
+      ]}
+    >
+      <Import />
+    </Split>
+
+    <Split
+      flip
+      id="k-returns"
+      title="When the market wins, it says so."
+      lede="Five years out of six, this sample portfolio lost to the S&P 500. You should know that about yours."
+      points={[
+        {
+          icon: 'percent',
+          title: 'Your real return.',
+          text: 'Money-weighted and after fees, so a deposit never counts as a gain. Here: +7.84% a year.',
+        },
+        {
+          icon: 'trending-down',
+          title: 'The bad stretches.',
+          text: 'The worst drop was 9.03%, and it took 328 days to recover.',
+        },
+        {
+          icon: 'info',
+          title: 'No mystery figures.',
+          text: 'Every gain names its basis and opens to show the calculation.',
+        },
+      ]}
+    >
+      <Returns />
+    </Split>
+
+    <Split
+      tone="grey"
+      id="k-tax"
+      title={'Your tax return,\nline by line.'}
+      lede="Pocket lists the figures under the names used on the German form. Open one to see what is in it."
+      points={[
+        {
+          icon: 'split',
+          title: 'Your allowance, well spread.',
+          text: 'See how much of the €1,000 each depot uses, and what is left.',
+        },
+        {
+          icon: 'globe',
+          title: 'Germany and Indonesia.',
+          text: 'Two very different systems, each with its own rules.',
+        },
+        {
+          icon: 'circle-alert',
+          title: 'An aid, not tax advice.',
+          text: 'Where your broker’s certificate differs, the certificate counts.',
+        },
+      ]}
+    >
+      <Tax />
+    </Split>
+
+    <Split
+      flip
+      tone="dark"
+      id="k-ask"
+      title="Ask it. The model explains, Pocket does the maths."
+      lede="Chat inside the app, or connect Claude to your portfolio."
+      points={[
+        {
+          icon: 'calculator',
+          title: 'Looked up, not made up.',
+          text: 'The assistant is built to quote Pocket’s figures instead of computing its own.',
+        },
+        {
+          icon: 'lock',
+          title: 'It can’t touch your data.',
+          text: 'Read-only by default. With your permission it can prepare drafts, never bookings.',
+        },
+        {
+          icon: 'eye-off',
+          title: 'Private by design.',
+          text: 'It never sees account numbers or names, and chats aren’t stored unless you choose to.',
+        },
+      ]}
+    >
+      <div class="dv kchat">
+        <div class="dbar">
+          <p class="kl">Assistant</p>
+          <p class="kl soft">Read-only</p>
+        </div>
+        <p class="q">How is my year going?</p>
+        <p class="a">
+          You’re up <b>10.90%</b> so far. That is 4.27 points behind the S&amp;P
+          500.
+        </p>
+        <p class="q">Any tax allowance left?</p>
+        <p class="a">
+          You’ve used <b>€160.57</b> of €1,000. The next <b>€839.43</b> of gains
+          would be tax-free.
+        </p>
+        <p class="tool">
+          <Icon name="search" />
+          Looked up: performance, tax summary
+        </p>
+      </div>
+    </Split>
+
+    <Phones
+      title="Same numbers, in your pocket."
+      lede="Install it on your phone straight from the browser."
+      shots={[
+        { image: holdingsPhone, alt: 'Pocket holdings on a phone' },
+        { image: insightsPhone, alt: 'Pocket returns on a phone' },
+        { image: taxPhone, alt: 'Pocket tax on a phone' },
+      ]}
+    />
+
+    <More
+      id="pocket"
+      anchor="k-more"
+      tone="grey"
+      items={[
+        {
+          icon: 'users',
+          title: 'The whole household',
+          text: 'Two people, seven depots, one total. Or look at each on its own.',
+        },
+        {
+          icon: 'gem',
+          title: 'Gold, even on credit',
+          text: 'Valued at buyback price, with what you still owe taken off.',
+        },
+        {
+          icon: 'calendar-days',
+          title: 'Income ahead',
+          text: 'The next dividend or coupon, with its date and estimate.',
+        },
+        {
+          icon: 'scale',
+          title: 'Drift from your targets',
+          text: 'See what is over or under, and where new cash should go.',
+        },
+        {
+          icon: 'receipt',
+          title: 'What it costs you',
+          text: 'Order fees, plan fees and financing, per year.',
+        },
+        {
+          icon: 'radio',
+          title: 'Live prices',
+          text: 'Indonesian stocks and a gold ticker, next to the global markets.',
+        },
+        {
+          icon: 'bell',
+          title: 'A nudge when it matters',
+          text: 'Optional push messages, such as an expired broker login.',
+        },
+        {
+          icon: 'languages',
+          title: 'English and Indonesian',
+          text: 'The interface speaks both.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'TypeScript, Next.js, Fastify, Postgres'],
+        ['Runs on', 'Docker, as a web app'],
+        ['Sign-in', 'Authentik single sign-on'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  /* The redrawn panels, in Pocket's own typeface. */
+  .dv {
+    position: relative;
+    background: #fff;
+    color: #0c0c0c;
+    border-radius: 26px;
+    padding: 1.6rem 1.75rem 1.9rem;
+    font-family: 'Jost Variable', Jost, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    box-shadow:
+      0 40px 70px -28px rgb(0 0 0 / 0.32),
+      0 0 0 1px rgb(0 0 0 / 0.06);
+  }
+  .dv small {
+    display: block;
+    font-size: 0.9375rem;
+    color: #5d5d58;
+  }
+  .dv b {
+    font-weight: 500;
+  }
+  .dv .amt {
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dv .up .amt,
+  .dv .up b {
+    color: #0a6b2d;
+  }
+  .dv .dn b {
+    color: #b3261e;
+  }
+  .dv.kchat {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .dv .a b {
+    font-weight: 600;
+  }
+  @media (max-width: 860px) {
+    .dv {
+      padding: 1.25rem 1.1rem 1.6rem;
+      border-radius: 22px;
+    }
+  }
+</style>

@@ -1,0 +1,298 @@
+---
+import AppName from '../AppName.astro';
+import Feats from '../Feats.astro';
+import LandingFoot from '../LandingFoot.astro';
+import States from '../States.astro';
+
+const job =
+  '&gt; Add rate limiting to the login route\n\nFound it: the login route has none.\n  Edit src/middleware/rate-limit.ts\n  Edit src/routes/login.ts\n\n';
+const tests =
+  '<span class="g">✓ rejects invalid password\n✓ rate-limits after 5 failed attempts\n✓ resets after 15 minutes</span>\n\n';
+const running = `${job}Running the auth test suite<span class="cur"></span>`;
+const finished = `${job}${tests}<span class="y">Run git push?  Yes, from your phone</span>\n<span class="g">Pushed. PR opened.</span>`;
+const ask =
+  '<span class="g">✓ 3 passed</span>\n\n<span class="y">Claude needs your\npermission to run:</span>\ngit push';
+---
+
+<section class="grey mu" id="mullion">
+  <AppName id="mullion" />
+  <h2>
+    Close the tab.
+    <br />
+    The agent keeps going.
+  </h2>
+  <p class="lede">
+    Your coding agents live on your server, not in your browser.
+  </p>
+  <States scope="mu" ids={['m1', 'm2', 'm3', 'm4']} />
+  <input
+    class="st"
+    type="radio"
+    name="mu"
+    id="m1"
+    aria-label="Tab open"
+    checked
+  />
+  <input class="st" type="radio" name="mu" id="m2" aria-label="Tab closed" />
+  <input
+    class="st"
+    type="radio"
+    name="mu"
+    id="m3"
+    aria-label="Answered from the phone"
+  />
+  <input class="st" type="radio" name="mu" id="m4" aria-label="Tab reopened" />
+  <div class="act">
+    <label class="btn" for="m2" data-on="m1">
+      Close the tab
+    </label>
+    <span class="hint" data-on="m2">
+      The tab is gone. Watch the phone.
+    </span>
+    <label class="btn" for="m4" data-on="m3">
+      Open the tab again
+    </label>
+    <label class="btn quiet" for="m1" data-on="m4">
+      Start over
+    </label>
+  </div>
+  <div class="desk">
+    <div class="slot">
+      <p class="gone">
+        Tab closed.
+        <br />
+        <span>The session is still running on your server.</span>
+      </p>
+      <div class="win">
+        <div class="bar">
+          <i></i>
+          <i></i>
+          <i></i>
+          <b>Add login rate limiting</b>
+          <em data-on="m1 m2 m3">working</em>
+          <em data-on="m4">finished</em>
+        </div>
+        <pre data-on="m1 m2 m3" set:html={running} />
+        <pre data-on="m4" set:html={finished} />
+      </div>
+    </div>
+    <div class="ph">
+      <div class="isl"></div>
+      <p class="pt">aurora-web</p>
+      <pre data-on="m1" set:html={'Running the auth\ntest suite…'} />
+      <div data-on="m2" class="late">
+        <pre set:html={ask} />
+        <label class="yes" for="m3">
+          Yes, push it
+        </label>
+      </div>
+      <pre
+        data-on="m3 m4"
+        set:html={'<span class="g">✓ 3 passed\n\nPushed. PR opened.</span>'}
+      />
+    </div>
+  </div>
+  <Feats
+    items={[
+      [
+        'Any agent CLI',
+        'Claude Code, Codex, opencode and friends, each on a real terminal.',
+      ],
+      [
+        'Shows who needs you',
+        'Sessions waiting for an answer stand out across every project.',
+      ],
+      [
+        'Hands out work',
+        'A task board, from backlog to done, that agents pick from.',
+      ],
+    ]}
+  />
+  <LandingFoot id="mullion" />
+</section>
+
+<style is:global>
+  .mu .nm .ic {
+    background: #1d1d1f;
+    border-radius: 7px;
+    padding: 5.32px;
+  }
+  .mu .desk {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 1040px;
+    margin: 2.75rem auto 0;
+  }
+  .mu .slot {
+    position: relative;
+    height: 430px;
+  }
+  .mu .gone {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    border: 2px dashed #c9c9cf;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 1.25rem;
+  }
+  .mu .gone span {
+    font-weight: 400;
+    font-size: 1.0625rem;
+    color: var(--mute);
+  }
+  .mu .win {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    background: #111113;
+    color: #ededf0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 60px -20px rgb(0 0 0 / 0.4);
+    transform-origin: 92% 60%;
+    transition:
+      transform 0.7s var(--ease),
+      opacity 0.35s;
+  }
+  .mu:has(#m2:checked) .win,
+  .mu:has(#m3:checked) .win {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  .mu .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.1rem;
+    background: #1e1e21;
+    font-size: 0.9375rem;
+  }
+  .mu .bar i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #48484d;
+  }
+  .mu .bar b {
+    font-weight: 500;
+    margin-left: 0.6rem;
+  }
+  .mu .bar em {
+    margin-left: auto;
+    color: #4cd07d;
+  }
+  .mu .win pre {
+    padding: 1.3rem 1.4rem;
+  }
+  .mu .g {
+    color: #4cd07d;
+  }
+  .mu .y {
+    color: #ffb340;
+  }
+  .mu .cur {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.1em;
+    background: #ededf0;
+    vertical-align: -0.2em;
+    margin-left: 0.4em;
+    animation: mu-blink 1.1s steps(2) 6;
+  }
+  @keyframes mu-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  .mu .ph {
+    position: relative;
+    height: 490px;
+    border-radius: 44px;
+    border: 9px solid #1d1d1f;
+    background: #0b0b0d;
+    color: #ededf0;
+    padding: 3.4rem 1.05rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 60px -20px rgb(0 0 0 / 0.4);
+  }
+  .mu .isl {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    width: 76px;
+    height: 21px;
+    margin-left: -38px;
+    border-radius: 20px;
+    background: #000;
+  }
+  .mu .pt {
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .mu .ph pre {
+    font-size: 0.8125rem;
+  }
+  .mu .late {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    animation: mu-late 0.5s 1.1s var(--ease) both;
+  }
+  @keyframes mu-late {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  .mu .yes {
+    margin-top: auto;
+    display: grid;
+    place-items: center;
+    min-height: 50px;
+    border-radius: 14px;
+    background: var(--sig);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s ease-out;
+  }
+  .mu .yes:active {
+    transform: scale(0.97);
+  }
+  @media (max-width: 860px) {
+    .mu .desk {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .mu .slot {
+      height: 330px;
+      transition: height 0.5s var(--ease);
+    }
+    .mu .win pre {
+      font-size: 0.8125rem;
+      padding: 1rem;
+    }
+    .mu .ph {
+      height: 410px;
+      width: 250px;
+      margin: auto;
+    }
+    .mu:has(#m2:checked) .slot,
+    .mu:has(#m3:checked) .slot {
+      height: 130px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mu .late,
+    .mu .cur {
+      animation: none;
+    }
+  }
+</style>

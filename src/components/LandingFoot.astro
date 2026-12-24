@@ -1,0 +1,18 @@
+---
+// Closes an app's section on the landing page: the way to its own page, the stack, the source.
+import { appById, type AppId } from '../data/apps';
+interface Props {
+  id: AppId;
+}
+const app = appById(Astro.props.id);
+---
+
+<p class="more1">
+  <a class="btn" href={`/${app.id}`}>
+    More about {app.name}
+  </a>
+</p>
+<div class="foot">
+  <span>{app.stack}</span>
+  <a href={app.source}>Source on GitHub</a>
+</div>
