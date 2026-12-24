@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AppName from '../components/AppName.astro';
+import Exploded from '../components/Exploded.astro';
+import Split from '../components/Split.astro';
+import Phones from '../components/Phones.astro';
+import More from '../components/More.astro';
+import Streams from '../components/aerie/Streams.astro';
+import Requests from '../components/aerie/Requests.astro';
+import Access from '../components/aerie/Access.astro';
+import { appById } from '../data/apps';
+import home from '../assets/captures/aerie/home-dark-desktop.png';
+import homePhone from '../assets/captures/aerie/home-dark-mobile.png';
+import streamsPhone from '../assets/captures/aerie/streams-dark-mobile.png';
+
+const app = appById('aerie');
+const plugs =
+  'Plex|Jellyfin|Audiobookshelf|Overseerr|Jellyseerr|Sonarr|Radarr|Prowlarr|Bazarr|Listenarr|NZBHydra2|NZBGet|qBittorrent|Tautulli|Wizarr|Agregarr|Gatus|Prometheus|Beszel|Traefik|Authentik'.split(
+    '|',
+  );
+---
+
+<Base title="Aerie · Björn Hansen" description={app.description} tone="navy">
+  <Nav
+    dark
+    links={[
+      { href: '#a-live', label: 'Streams' },
+      { href: '#a-req', label: 'Requests' },
+      { href: '#a-door', label: 'Access' },
+      { href: '#a-plug', label: 'Services' },
+      { href: '#a-more', label: 'More' },
+    ]}
+    source={app.source}
+  />
+  <main>
+    <section class="khero dark navy">
+      <AppName id="aerie" />
+      <h1>
+        “Is Plex down?”
+        <br />
+        Answered.
+      </h1>
+      <p class="lede">
+        Your whole media stack on one page, so nobody has to ask.
+      </p>
+      <Exploded
+        image={home}
+        parts={[
+          {
+            at: [6.1, 25.9, 30, 22.4],
+            z: 170,
+            title: 'Uptime, per service',
+            text: 'Thirty days of checks and the latest response time.',
+          },
+          {
+            at: [6.1, 64.4, 56.5, 27.9],
+            z: 170,
+            title: 'What’s coming',
+            text: 'New films and episodes, by release date.',
+          },
+          {
+            at: [71.4, 13.6, 26.8, 4.4],
+            z: 150,
+            title: 'Who’s watching, live',
+            text: 'How many streams are running and the bandwidth they use.',
+          },
+          {
+            at: [67.8, 93.7, 30, 6.2],
+            z: 190,
+            title: 'Requests, settled here',
+            text: 'Approve or decline what your family asks for.',
+          },
+        ]}
+      />
+    </section>
+
+    <Split
+      tone="dark nv2"
+      id="a-live"
+      title={'“It’s buffering.”\nNow you know why.'}
+      lede="See what each stream is doing, without opening another tool."
+      points={[
+        {
+          icon: 'play',
+          title: 'Direct or converted.',
+          text: 'The usual suspect, spelled out.',
+        },
+        {
+          icon: 'wifi',
+          title: 'At home or away.',
+          text: 'And how much of your upload it takes.',
+        },
+        {
+          icon: 'history',
+          title: 'Last night, too.',
+          text: 'The history shows what was playing when it went wrong.',
+        },
+      ]}
+    >
+      <Streams />
+    </Split>
+
+    <Split
+      flip
+      tone="dark navy"
+      id="a-req"
+      title="Film night, minus the group chat."
+      lede="Your family asks in Aerie. You say yes in Aerie."
+      points={[
+        {
+          icon: 'search',
+          title: 'They search, they ask.',
+          text: 'Films and series, with what’s popular and what’s coming.',
+        },
+        {
+          icon: 'circle-check',
+          title: 'You decide.',
+          text: 'One tap, and the download chain takes over.',
+        },
+        {
+          icon: 'ticket',
+          title: 'Fair shares.',
+          text: 'Limits per person, if somebody gets carried away.',
+        },
+      ]}
+    >
+      <Requests />
+    </Split>
+
+    <Split
+      tone="dark nv2"
+      id="a-door"
+      title={'One address.\nOne login.'}
+      lede="Nobody needs to remember ten web addresses, or see the ones that aren’t for them."
+      points={[
+        {
+          icon: 'eye',
+          title: 'Everyone sees their part.',
+          text: 'You decide which group sees which service.',
+        },
+        {
+          icon: 'app-window',
+          title: 'Opens inside.',
+          text: 'Many services run right in the portal.',
+        },
+        {
+          icon: 'key-round',
+          title: 'Your sign-in.',
+          text: 'Works with any OpenID Connect provider, or a local account.',
+        },
+      ]}
+    >
+      <Access />
+    </Split>
+
+    <section class="dark navy" id="a-plug">
+      <h2>Plugs into what you already run.</h2>
+      <p class="lede">
+        Real data or an empty panel. Aerie never fills a gap with made-up
+        numbers.
+      </p>
+      <ul class="chips">
+        {plugs.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </section>
+
+    <Phones
+      tone="dark nv2"
+      title="Made for the couch."
+      lede="The same page, one hand."
+      shots={[
+        { image: homePhone, alt: 'Aerie home on a phone' },
+        { image: streamsPhone, alt: 'Aerie streams on a phone' },
+      ]}
+    />
+
+    <More
+      id="aerie"
+      anchor="a-more"
+      tone="dark navy"
+      items={[
+        {
+          icon: 'command',
+          title: 'Quick search',
+          text: 'Get to any service or title from the keyboard.',
+        },
+        {
+          icon: 'cpu',
+          title: 'The machines underneath',
+          text: 'Processor, memory, disk and network per host.',
+        },
+        {
+          icon: 'download',
+          title: 'Downloads',
+          text: 'What’s in the queue, and how fast.',
+        },
+        {
+          icon: 'triangle-alert',
+          title: 'Open issues',
+          text: 'Wrong subtitles? Reports land in one list.',
+        },
+        {
+          icon: 'badge-check',
+          title: 'Certificates',
+          text: 'See when one is about to expire.',
+        },
+        {
+          icon: 'library',
+          title: 'Your library in numbers',
+          text: 'Films, series, music and plays per day.',
+        },
+        {
+          icon: 'lock',
+          title: 'Keys, encrypted',
+          text: 'Service passwords are stored encrypted.',
+        },
+        {
+          icon: 'sun-moon',
+          title: 'Light and dark',
+          text: 'Dark is the one for film night.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'TypeScript, Next.js, SQLite'],
+        ['Runs on', 'Docker, behind Traefik'],
+        ['Sign-in', 'Any OIDC provider'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  #a-live h2,
+  #a-door h2 {
+    white-space: pre-line;
+  }
+  #a-plug {
+    padding-bottom: 8rem;
+  }
+  #a-plug .chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    max-width: 900px;
+    margin: 3rem auto 0;
+  }
+  #a-plug .chips li {
+    border-radius: 99px;
+    padding: 0.7rem 1.3rem;
+    font-weight: 500;
+    background: rgb(255 255 255 / 0.1);
+  }
+  @media (max-width: 860px) {
+    #a-plug .chips li {
+      padding: 0.55rem 1rem;
+    }
+  }
+</style>

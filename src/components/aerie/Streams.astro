@@ -1,0 +1,109 @@
+---
+// What each stream is doing: two viewers, one plays directly, one is converted.
+import Cut from '../Cut.astro';
+import Panel from '../Panel.astro';
+import Tabs from '../Tabs.astro';
+import streams from '../../assets/captures/aerie/streams-dark-desktop.png';
+
+const list = [
+  {
+    id: 'aa1',
+    tab: 'Living room',
+    poster: 10.99,
+    title: 'The Lantern Archive',
+    who: 'Ada, Living Room TV',
+    progress: 31,
+    mode: 'Plays directly',
+    tone: 'gr',
+    facts: [
+      ['Picture', '4K HDR'],
+      ['Bandwidth', '35.6 Mbps'],
+      ['Where', 'At home'],
+    ],
+    note: 'No conversion, so the server has nothing to do.',
+  },
+  {
+    id: 'aa2',
+    tab: 'On the road',
+    poster: 53.6,
+    title: 'Harbor Lights',
+    who: 'Cleo, iPhone 15',
+    progress: 54,
+    mode: 'Being converted',
+    tone: 'am',
+    facts: [
+      ['Picture', '1080p'],
+      ['Bandwidth', '8.1 Mbps'],
+      ['Where', 'Outside'],
+    ],
+    note: 'In hardware, 2.4 times faster than it plays. No stutter here.',
+  },
+];
+---
+
+<Panel theme="t-ae" class="w-str" pill={{ icon: 'radio', text: 'Live' }}>
+  <Tabs
+    slot="bar"
+    scope="w-str"
+    start="aa2"
+    items={list.map((s) => ({ id: s.id, label: s.tab }))}
+  />
+  {list.map((s) => (
+    <div class="now" data-on={s.id}>
+      <Cut
+        image={streams}
+        at={[s.poster, 29.5, 13.55, 32.55]}
+        class="poster"
+        alt="Poster"
+      />
+      <div>
+        <h4>{s.title}</h4>
+        <p class="soft">{s.who}</p>
+        <div class="meter">
+          <i class="us" style={`width:${s.progress}%`} />
+        </div>
+        <p class={`tag ${s.tone}`}>{s.mode}</p>
+        <dl class="tri">
+          {s.facts.map(([dt, dd]) => (
+            <div>
+              <dt>{dt}</dt>
+              <dd>{dd}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="soft">{s.note}</p>
+      </div>
+    </div>
+  ))}
+</Panel>
+
+<style is:global>
+  .w-str .now {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .w-str .poster {
+    border-radius: 14px;
+  }
+  .w-str .now .meter {
+    height: 8px;
+  }
+  .w-str .now .meter .us {
+    background: #ffb84d;
+  }
+  .w-str .now .tri {
+    margin: 1rem 0;
+  }
+  @media (max-width: 860px) {
+    .w-str .now {
+      grid-template-columns: 96px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .w-str .now .tri {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

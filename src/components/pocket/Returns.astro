@@ -1,0 +1,176 @@
+---
+// Per-year returns against the market, with the picked year read out below.
+import Icon from '../Icon.astro';
+import States from '../States.astro';
+
+// year, portfolio, S&P 500, difference
+const years: [number, number, number, number][] = [
+  [2021, 11.13, 25.06, -13.93],
+  [2022, -1.76, -16.37, 14.61],
+  [2023, 11.6, 26.64, -15.04],
+  [2024, 11.66, 26.95, -15.29],
+  [2025, 13.38, 19.14, -5.76],
+  [2026, 10.9, 15.17, -4.27],
+];
+const id = (y: number) => `ky${y % 100}`;
+const pct = (v: number) => `${v > 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}%`;
+// The zero line sits at 58% from the top; 30 points fill half the chart.
+const bar = (v: number) => {
+  const h = ((Math.abs(v) / 30) * 50).toFixed(1);
+  return v > 0 ? `bottom:42%;height:${h}%` : `top:58%;height:${h}%`;
+};
+---
+
+<States scope="kret" ids={years.map(([y]) => id(y))} />
+<div class="dv kret">
+  <div class="dbar">
+    <p class="kl">Per-year returns</p>
+    <p class="lg">
+      <i class="me" />
+      Portfolio <i class="mk" />
+      S&amp;P 500
+    </p>
+  </div>
+  <div class="yrs">
+    {years.map(([y, me, mk]) => (
+      <Fragment>
+        <input
+          class="st"
+          type="radio"
+          name="kyr"
+          id={id(y)}
+          aria-label={String(y)}
+          checked={y === 2022}
+        />
+        <label for={id(y)}>
+          <i class="me" style={bar(me)} />
+          <i class="mk" style={bar(mk)} />
+          <span>{y}</span>
+        </label>
+      </Fragment>
+    ))}
+  </div>
+  <div class="yread">
+    {years.map(([y, me, mk, diff]) => (
+      <div data-on={id(y)}>
+        <p>
+          <small>Portfolio</small>
+          <b>{pct(me)}</b>
+        </p>
+        <p>
+          <small>S&amp;P 500</small>
+          <b>{pct(mk)}</b>
+        </p>
+        <p class={diff > 0 ? 'up' : 'dn'}>
+          <small>{y === 2026 ? '2026 so far' : y}</small>
+          <b>
+            {Math.abs(diff).toFixed(2)} points{' '}
+            {diff > 0 ? 'ahead of' : 'behind'} the market
+          </b>
+        </p>
+      </div>
+    ))}
+  </div>
+  <span class="pill p2">
+    <Icon name="mouse-pointer-click" />
+    Pick a year
+  </span>
+</div>
+
+<style is:global>
+  .kret .lg {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+  }
+  .kret .lg i {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+  }
+  .kret .lg .mk {
+    margin-left: 0.7rem;
+  }
+  .kret .me {
+    background: #0c0c0c;
+  }
+  .kret .mk {
+    background: #a9a9a1;
+  }
+  .kret .yrs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    height: 300px;
+    gap: 0.3rem;
+  }
+  .kret .yrs:has(:focus-visible) {
+    outline: 3px solid var(--sig);
+    outline-offset: 3px;
+  }
+  .kret .yrs label {
+    position: relative;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .kret .yrs label:hover {
+    background: #f5f5f1;
+  }
+  .kret .yrs input:checked + label {
+    background: #ecece6;
+  }
+  .kret .yrs label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 58%;
+    border-top: 1px solid #c9c9c2;
+  }
+  .kret .yrs label i {
+    position: absolute;
+    width: 30%;
+    border-radius: 4px;
+  }
+  .kret .yrs label .me {
+    left: 17%;
+  }
+  .kret .yrs label .mk {
+    right: 17%;
+  }
+  .kret .yrs span {
+    position: absolute;
+    bottom: 0.4rem;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.9688rem;
+  }
+  .kret .yread > div {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: 2rem;
+    padding-top: 1.2rem;
+    margin-top: 0.8rem;
+    border-top: 1px solid #e3e3dd;
+  }
+  .kret .yread b {
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+  .kret .yread p:last-child {
+    text-align: right;
+  }
+  @media (max-width: 860px) {
+    .kret .yrs {
+      height: 240px;
+    }
+    .kret .yread > div {
+      gap: 1.1rem;
+    }
+    .kret .yread b {
+      font-size: 1.0625rem;
+    }
+  }
+</style>
