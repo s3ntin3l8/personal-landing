@@ -36,7 +36,7 @@ const steps = [
   {steps.map((s) => (
     <div class="stage" data-on={s.id}>
       <Icon name={s.icon} />
-      <h4>{s.title}</h4>
+      <h3>{s.title}</h3>
       <p>{s.text}</p>
     </div>
   ))}
@@ -57,7 +57,7 @@ const steps = [
     stroke-width: 1.6;
     margin-bottom: 0.9rem;
   }
-  .w-safe .stage h4 {
+  .w-safe .stage h3 {
     font-size: 1.4rem;
     letter-spacing: -0.02em;
   }

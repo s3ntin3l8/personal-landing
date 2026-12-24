@@ -73,7 +73,7 @@ async function check(context, name, width) {
       const out = [];
       const label = (e) => `"${e.textContent.trim().slice(0, 30)}"`;
       const text =
-        'h1,h2,h4,p,li,dd,label,b,small,.nv,.dv,.pill,.btn,.panel,.graph,.case';
+        'h1,h2,h3,p,li,dd,label,b,small,.nv,.dv,.pill,.btn,.panel,.graph,.case';
       for (const e of document.querySelectorAll(text)) {
         const r = e.getBoundingClientRect();
         if (!r.width || e.closest('.tilt')) continue;

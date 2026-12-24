@@ -28,14 +28,18 @@ for (const id of wanted.length ? wanted : Object.keys(CAPTURES)) {
     execFileSync('git', ['-C', path.join(PROJECTS, repo), ...args], {
       maxBuffer: 64 * 1024 * 1024,
     });
+  // Everything is read before anything is written, so a missing file cannot leave
+  // captures of two different commits behind.
+  const commit = git('rev-parse', '--short=9', REF).toString().trim();
+  const read = files.map((file) => [
+    file,
+    git('show', `${commit}:docs/screenshots/${file}`),
+  ]);
   const out = path.join(ROOT, 'src/assets/captures', id);
   mkdirSync(out, { recursive: true });
-  for (const file of files)
-    writeFileSync(
-      path.join(out, file),
-      git('show', `${REF}:docs/screenshots/${file}`),
-    );
-  record[id] = git('rev-parse', '--short=9', REF).toString().trim();
+  for (const [file, data] of read) writeFileSync(path.join(out, file), data);
+  record[id] = commit;
   console.log(`${id}: ${files.length} files from ${repo}@${record[id]}`);
 }
+for (const id of Object.keys(record)) if (!CAPTURES[id]) delete record[id];
 writeFileSync(RECORD, `${JSON.stringify(record, null, 2)}\n`);

@@ -60,7 +60,7 @@ h1 {
 h2 {
   font-size: clamp(2.05rem, 5.8vw, 5rem);
 }
-h4 {
+h3 {
   font-size: 1.1875rem;
   font-weight: 600;
   letter-spacing: -0.012em;
@@ -398,7 +398,7 @@ pre {
   max-width: 1040px;
   margin: auto;
 }
-.caps h4 {
+.caps h3 {
   margin-top: 0.9rem;
 }
 .pic {
@@ -769,7 +769,7 @@ footer a {
 .nv .soft {
   color: var(--pm);
 }
-.nv h4 {
+.nv h3 {
   font-size: 1.25rem;
 }
 .gr {

@@ -18,7 +18,7 @@ const { id, anchor, items, spec, tone = '' } = Astro.props;
     {items.map((i) => (
       <li>
         <Icon name={i.icon} />
-        <h4>{i.title}</h4>
+        <h3>{i.title}</h3>
         <p>{i.text}</p>
       </li>
     ))}
