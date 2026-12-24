@@ -1,4 +1,7 @@
 ---
+interface Props {
+  dark?: boolean;
+}
 // GIT_SHA is set from the Docker build's COMMIT_SHA (see Dockerfile), Vercel previews
 // provide VERCEL_GIT_COMMIT_SHA; locally it is "dev".
 const sha =
@@ -8,7 +11,7 @@ const sha =
   ) || 'dev';
 ---
 
-<footer>
+<footer class={Astro.props.dark ? 'dark' : undefined}>
   <span>
     © {new Date().getFullYear()} Björn Hansen · {sha}
   </span>

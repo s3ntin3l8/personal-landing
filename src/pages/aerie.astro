@@ -232,34 +232,12 @@ const plugs =
       ]}
     />
   </main>
-  <Footer />
+  <Footer dark />
 </Base>
 
 <style is:global>
-  #a-live h2,
-  #a-door h2 {
-    white-space: pre-line;
-  }
-  #a-plug {
-    padding-bottom: 8rem;
-  }
-  #a-plug .chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.7rem;
-    max-width: 900px;
-    margin: 3rem auto 0;
-  }
-  #a-plug .chips li {
-    border-radius: 99px;
-    padding: 0.7rem 1.3rem;
-    font-weight: 500;
-    background: rgb(255 255 255 / 0.1);
-  }
-  @media (max-width: 860px) {
-    #a-plug .chips li {
-      padding: 0.55rem 1rem;
-    }
+  /* The dark menu bar is black; this page is navy. */
+  nav.navd {
+    background: rgb(5 11 28 / 0.78);
   }
 </style>

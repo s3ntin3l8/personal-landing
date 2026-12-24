@@ -1208,3 +1208,40 @@ picture .pic {
   width: 100%;
   object-fit: cover;
 }
+
+footer.dark {
+  background: transparent;
+  border-top: 1px solid rgb(255 255 255/0.14);
+}
+.sp h2 {
+  white-space: pre-line;
+}
+
+/* A row of names (Runway's providers, Aerie's services) */
+section:has(> .chips) {
+  padding-bottom: 8rem;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  max-width: 900px;
+  margin: 3rem auto 0;
+}
+.chips li {
+  border-radius: 99px;
+  padding: 0.7rem 1.3rem;
+  font-weight: 500;
+  background: rgb(255 255 255/0.1);
+}
+@media (max-width: 860px) {
+  .chips li {
+    padding: 0.55rem 1rem;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .navd {
+    background: #000;
+  }
+}

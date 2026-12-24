@@ -407,7 +407,7 @@ const providers = [
       ]}
     />
   </main>
-  <Footer />
+  <Footer dark />
 </Base>
 
 <style is:global>
@@ -417,11 +417,6 @@ const providers = [
   .rwb .tilt .full {
     box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
     filter: brightness(0.55);
-  }
-  /* Split takes a plain string; its line breaks are in the string. */
-  #r-pace h2,
-  #r-fleet h2 {
-    white-space: pre-line;
   }
   .w-use .bars {
     margin-top: 1.2rem;
@@ -450,27 +445,5 @@ const providers = [
   }
   .w-fleet:has(#rf:checked) .go .yesd {
     display: flex;
-  }
-  #r-prov {
-    padding-bottom: 8rem;
-  }
-  #r-prov .chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.7rem;
-    max-width: 900px;
-    margin: 3rem auto 0;
-  }
-  #r-prov .chips li {
-    border-radius: 99px;
-    padding: 0.7rem 1.3rem;
-    font-weight: 500;
-    background: rgb(255 255 255 / 0.1);
-  }
-  @media (max-width: 860px) {
-    #r-prov .chips li {
-      padding: 0.55rem 1rem;
-    }
   }
 </style>
