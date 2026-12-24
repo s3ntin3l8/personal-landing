@@ -1,0 +1,592 @@
+---
+import Base from '../layouts/Base.astro';
+import AppName from '../components/AppName.astro';
+import Exploded from '../components/Exploded.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import More from '../components/More.astro';
+import Nav from '../components/Nav.astro';
+import Panel from '../components/Panel.astro';
+import Phones from '../components/Phones.astro';
+import Split from '../components/Split.astro';
+import Tabs from '../components/Tabs.astro';
+import Toggle from '../components/Toggle.astro';
+import { appById } from '../data/apps';
+import desktop from '../assets/captures/mullion/git-panel-light-desktop.png';
+import sessions from '../assets/captures/mullion/session-list-light-mobile.png';
+import terminal from '../assets/captures/mullion/terminal-light-mobile.png';
+
+const app = appById('mullion');
+
+const steps = [
+  {
+    id: 'ma1',
+    label: 'Ready',
+    icon: 'circle-dot',
+    title: 'The issue is waiting.',
+    text: 'Written on GitHub or straight on the board, with what “done” means.',
+  },
+  {
+    id: 'ma2',
+    label: 'In progress',
+    icon: 'git-branch',
+    title: 'An agent picks it up.',
+    text: 'It works in its own copy of the repo, so it never touches yours.',
+  },
+  {
+    id: 'ma3',
+    label: 'Reviewing',
+    icon: 'scan-search',
+    title: 'A second agent reads the diff.',
+    text: 'Real problems go back for another round. After ten rounds, it asks you.',
+  },
+  {
+    id: 'ma4',
+    label: 'Done',
+    icon: 'git-merge',
+    title: 'You approve.',
+    text: 'The final say on the pull request is yours, unless you hand that over too.',
+  },
+];
+
+const diff =
+  'Edit src/routes/login.ts\n  9 + if (!loginRateLimit(req)) {\n 10 +   return res.status(429)\n 11 + }\n\n✓ rate-limits after 5 failed attempts\n✓ resets the window after 15 minutes';
+---
+
+<Base title={`${app.name} · Björn Hansen`} description={app.description}>
+  <Nav
+    links={[
+      { href: '#m-ask', label: 'Attention' },
+      { href: '#m-task', label: 'Tasks' },
+      { href: '#m-git', label: 'GitHub' },
+      { href: '#m-tile', label: 'Tiles' },
+      { href: '#m-more', label: 'More' },
+    ]}
+    source={app.source}
+  />
+  <main class="mupage">
+    <section class="khero">
+      <AppName id="mullion" />
+      <h1>
+        Close the tab.
+        <br />
+        The agent keeps going.
+      </h1>
+      <p class="lede">
+        Your coding agents run on your server. Mullion is the window you look
+        through.
+      </p>
+      <Exploded
+        image={desktop}
+        class="lt"
+        parts={[
+          {
+            at: [3.3, 0, 20, 29],
+            z: 110,
+            title: 'Workspaces',
+            text: 'Group your sessions and come back to the same layout.',
+          },
+          {
+            at: [5.6, 62.4, 17.2, 8.4],
+            z: 210,
+            title: 'Who needs you',
+            text: 'A waiting session stands out, with its question.',
+          },
+          {
+            at: [23.4, 27.5, 42, 25],
+            z: 130,
+            title: 'A real terminal',
+            text: 'The agent’s own interface, not a chat wrapper around it.',
+          },
+          {
+            at: [73.2, 5, 23.3, 55],
+            z: 120,
+            title: 'Git beside it',
+            text: 'What changed, on which branch, while the agent works.',
+          },
+        ]}
+      />
+    </section>
+
+    <Split
+      tone="grey"
+      id="m-ask"
+      title={'Ten agents.\nOne needs you.'}
+      lede="You shouldn’t have to check ten terminals to find the one that’s stuck."
+      points={[
+        {
+          icon: 'hand',
+          title: 'The question comes to you.',
+          text: 'A session waiting for permission moves to the top, with what it wants to run.',
+        },
+        {
+          icon: 'smartphone',
+          title: 'Wherever you are.',
+          text: 'Push messages reach the installed web app, even with the tab closed.',
+        },
+        {
+          icon: 'bell-off',
+          title: 'Quiet when you want it.',
+          text: 'Mute one noisy session and keep the rest.',
+        },
+      ]}
+    >
+      <Panel
+        theme="t-mu"
+        class="w-ask"
+        pill={{ icon: 'bell', text: 'Also on your phone' }}
+      >
+        <Fragment slot="bar">
+          <p class="kl">Sessions</p>
+          <p class="kl soft">aurora-web</p>
+        </Fragment>
+        <ul class="rows">
+          <li>
+            <i class="dot on"></i>
+            <span>
+              <b>Add login rate limiting</b>
+              <small>Working</small>
+            </span>
+          </li>
+          <li class="need">
+            <i class="dot big"></i>
+            <span>
+              <b>Document the cookie lifetime</b>
+              <small class="no">Needs you</small>
+              <small class="yesd">Working</small>
+            </span>
+          </li>
+          <li>
+            <i class="dot"></i>
+            <span>
+              <b>Fix flaky login test</b>
+              <small>Idle</small>
+            </span>
+          </li>
+        </ul>
+        <div class="term">
+          <p>Claude needs your permission to run:</p>
+          <p>
+            <b>git push origin docs/cookie-lifetime</b>
+          </p>
+          <p class="yesd gr">Yes. Pushing the branch.</p>
+          <Toggle
+            id="mq"
+            off="Yes, push it"
+            on="Answered"
+            label="Permission given"
+          />
+        </div>
+      </Panel>
+    </Split>
+
+    <Split
+      id="m-task"
+      title="Hand over an issue. Get back a pull request."
+      lede="Task Master works through your board while you do something else."
+      points={[
+        {
+          icon: 'copy',
+          title: 'Isolated by default.',
+          text: 'Every task gets its own worktree.',
+        },
+        {
+          icon: 'repeat',
+          title: 'It knows when to stop.',
+          text: 'Rounds and time are limited. A task that goes in circles comes back to you.',
+        },
+        {
+          icon: 'bot',
+          title: 'You pick the models.',
+          text: 'One for the work, another for the review.',
+        },
+      ]}
+      flip
+    >
+      <Panel
+        theme="t-mu"
+        class="w-task"
+        pill={{
+          icon: 'mouse-pointer-click',
+          text: 'Follow the task',
+          at: 'p2',
+        }}
+      >
+        <Fragment slot="bar">
+          <p class="kl">Add rate limiting to the login route</p>
+          <p class="kl soft">#10</p>
+        </Fragment>
+        <Tabs scope="w-task" items={steps} start="ma2" />
+        {steps.map((s) => (
+          <div class="stage" data-on={s.id}>
+            <Icon name={s.icon} />
+            <h4>{s.title}</h4>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </Panel>
+    </Split>
+
+    <Split
+      tone="grey"
+      id="m-git"
+      title="GitHub, without the tab."
+      lede="Pull requests and issues sit right next to the terminal that works on them."
+      points={[
+        {
+          icon: 'message-square',
+          title: 'Answer in place.',
+          text: 'Comment, reply to a review, resolve a thread or approve.',
+        },
+        {
+          icon: 'play',
+          title: 'From issue to session.',
+          text: 'Start an agent on an issue, or queue it for Task Master.',
+        },
+        {
+          icon: 'list-tree',
+          title: 'Big things, broken down.',
+          text: 'Sub-issues show how far along the whole thing is.',
+        },
+      ]}
+    >
+      <Panel theme="t-mu" class="w-pr">
+        <Fragment slot="bar">
+          <p class="kl">#12 Add login rate limiting</p>
+          <p class="kl soft">feat/login-rate-limit</p>
+        </Fragment>
+        <ul class="rows">
+          <li>
+            <Icon name="circle-x" />
+            <span>
+              <b>Checks</b>
+              <small>1 failing</small>
+            </span>
+          </li>
+          <li>
+            <Icon name="circle" />
+            <span>
+              <b>Reviews</b>
+              <small>Review required</small>
+            </span>
+          </li>
+          <li>
+            <Icon name="circle-x" />
+            <span>
+              <b>Merge</b>
+              <small>Blocked: CI failing</small>
+            </span>
+          </li>
+        </ul>
+        <p class="sum">
+          2 files changed <b class="gr">+73</b> <b class="rd">−2</b>
+        </p>
+        <div class="subs">
+          <p class="kl">#20 Harden the login flow, 2 of 4 done</p>
+          <p>
+            <Icon name="check" />
+            Lock accounts after repeated failures
+          </p>
+          <p>
+            <Icon name="check" />
+            Show a clear error on a wrong password
+          </p>
+          <p class="soft">
+            <Icon name="circle" />
+            Add a CAPTCHA after three failures
+          </p>
+        </div>
+      </Panel>
+    </Split>
+
+    <Split
+      tone="dark"
+      id="m-tile"
+      title="See what the agent built, next to the agent."
+      lede="Tile whatever the work needs, and Mullion remembers the layout."
+      points={[
+        {
+          icon: 'globe',
+          title: 'A browser.',
+          text: 'Your dev server, or the page the agent is testing right now.',
+        },
+        {
+          icon: 'tablet-smartphone',
+          title: 'A phone.',
+          text: 'An Android device, an emulator or an iOS Simulator, live in a tile.',
+        },
+        {
+          icon: 'server',
+          title: 'More machines.',
+          text: 'Run sessions on other hosts from the same dashboard.',
+        },
+      ]}
+      flip
+    >
+      <Panel theme="t-mu" class="w-tile">
+        <Tabs
+          slot="bar"
+          scope="w-tile"
+          items={[
+            { id: 'mb1', label: 'Terminal' },
+            { id: 'mb2', label: 'Browser' },
+            { id: 'mb3', label: 'Phone' },
+          ]}
+        />
+        <div class="stagebox">
+          <pre data-on="mb1" set:text={diff} />
+          <div class="site" data-on="mb2">
+            <b>Sign in</b>
+            <i>mira</i>
+            <i>••••••••</i>
+            <p>Too many attempts. Try again in 15 minutes.</p>
+          </div>
+          <div class="site mob" data-on="mb3">
+            <b>Sign in</b>
+            <i>mira</i>
+            <i>••••••••</i>
+            <p>Too many attempts. Try again in 15 minutes.</p>
+          </div>
+        </div>
+      </Panel>
+    </Split>
+
+    <Phones
+      title="Your terminal. On the train."
+      lede="The same sessions, with the keys a phone keyboard doesn’t have."
+      shots={[
+        { image: sessions, alt: 'Mullion session list on a phone' },
+        { image: terminal, alt: 'Mullion terminal on a phone' },
+      ]}
+    />
+
+    <More
+      id="mullion"
+      anchor="m-more"
+      tone="grey"
+      items={[
+        {
+          icon: 'shield-check',
+          title: 'Survives everything',
+          text: 'Sessions outlive a closed tab, a redeploy and a restart of Mullion.',
+        },
+        {
+          icon: 'command',
+          title: 'Command palette',
+          text: 'Jump to any session, project or setting from the keyboard.',
+        },
+        {
+          icon: 'panel-bottom',
+          title: 'The dock',
+          text: 'Dev servers, logs and Docker services for each project.',
+        },
+        {
+          icon: 'mic',
+          title: 'Dictation',
+          text: 'Speak your prompt, check the text, then send it.',
+        },
+        {
+          icon: 'sliders-horizontal',
+          title: 'A model per agent',
+          text: 'Set a default for each command line tool.',
+        },
+        {
+          icon: 'folder-git-2',
+          title: 'Finds your projects',
+          text: 'Repositories on the host show up by themselves.',
+        },
+        {
+          icon: 'book-open',
+          title: 'House rules',
+          text: 'Give every agent the same project instructions.',
+        },
+        {
+          icon: 'sun-moon',
+          title: 'Light and dark',
+          text: 'With the right contrast in the terminal, too.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'TypeScript, Fastify, React, SQLite'],
+        ['Runs on', 'Linux, with systemd'],
+        ['Agents', 'Claude Code, Codex, opencode, agy'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer />
+</Base>
+
+<style is:global>
+  .mupage .nm .ic {
+    background: #1d1d1f;
+    border-radius: 7px;
+    padding: 5.32px;
+  }
+  /* Split takes a plain string; its line breaks are in the string. */
+  #m-ask h2 {
+    white-space: pre-line;
+  }
+  .w-ask .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #b9bdbb;
+    flex: none;
+  }
+  .w-ask .dot.on {
+    background: #1f9d63;
+  }
+  .w-ask .dot.big {
+    background: var(--sig);
+    box-shadow: 0 0 0 5px rgb(255 79 0 / 0.2);
+  }
+  .w-ask .need {
+    background: #fff1ea;
+    margin: 0 -1rem;
+    padding-inline: 1rem;
+    border-radius: 14px;
+    border-color: transparent;
+  }
+  .w-ask .need small.no {
+    color: #a33300;
+    font-weight: 600;
+  }
+  .w-ask .term {
+    background: #111113;
+    color: #ededf0;
+    border-radius: 16px;
+    padding: 1.2rem 1.3rem 1.3rem;
+    margin-top: 0.9rem;
+    font:
+      0.9375rem/1.6 'IBM Plex Mono',
+      ui-monospace,
+      monospace;
+    overflow-wrap: anywhere;
+  }
+  .w-ask .term b {
+    font-weight: 500;
+    color: #ffb340;
+  }
+  .w-ask .term .gr {
+    color: #4cd07d;
+  }
+  .w-ask .term .go {
+    font-family: inherit;
+    background: var(--sig);
+    color: #000;
+  }
+  .w-ask:has(#mq:checked) .go {
+    background: #4cd07d;
+  }
+  .w-ask:has(#mq:checked) .no {
+    display: none;
+  }
+  .w-ask:has(#mq:checked) .yesd {
+    display: block;
+  }
+  .w-ask:has(#mq:checked) .go .yesd {
+    display: flex;
+  }
+  .w-ask:has(#mq:checked) .need {
+    background: none;
+  }
+  .w-ask:has(#mq:checked) .dot.big {
+    background: #1f9d63;
+    box-shadow: none;
+  }
+  .w-task .stage {
+    background: var(--ps);
+    border-radius: 18px;
+    padding: 1.6rem 1.6rem 1.7rem;
+    margin-top: 1.1rem;
+    min-height: 206px;
+  }
+  .w-task .stage .lu {
+    width: 38px;
+    height: 38px;
+    color: var(--pa);
+    stroke-width: 1.6;
+    margin-bottom: 0.9rem;
+  }
+  .w-task .stage h4 {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .w-task .stage p {
+    color: var(--pm);
+    margin-top: 0.35rem;
+  }
+  .w-pr .rows li:nth-child(odd) .lu {
+    color: #b3261e;
+  }
+  .w-pr .sum {
+    padding: 1rem 0;
+    border-top: 1px solid var(--pl);
+  }
+  .w-pr .subs {
+    background: var(--ps);
+    border-radius: 16px;
+    padding: 1.1rem 1.25rem;
+  }
+  .w-pr .subs p + p {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    margin-top: 0.55rem;
+  }
+  .w-pr .subs .lu {
+    color: #1f9d63;
+  }
+  .w-pr .subs .soft .lu {
+    color: var(--pm);
+  }
+  .w-tile .stagebox {
+    height: 300px;
+    border-radius: 16px;
+    background: var(--ps);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .w-tile .stagebox pre {
+    align-self: stretch;
+    justify-self: stretch;
+    background: #111113;
+    color: #ededf0;
+    padding: 1.4rem;
+    font-size: 0.9375rem;
+  }
+  .w-tile .site {
+    background: #fff;
+    border-radius: 14px;
+    padding: 1.4rem;
+    width: 300px;
+    display: grid;
+    gap: 0.6rem;
+    box-shadow: 0 14px 30px -12px rgb(0 0 0 / 0.3);
+  }
+  .w-tile .site b {
+    font-size: 1.25rem;
+  }
+  .w-tile .site i {
+    border: 1px solid #c9cdcb;
+    border-radius: 8px;
+    padding: 0.45rem 0.7rem;
+  }
+  .w-tile .site p {
+    color: #b3261e;
+    font-size: 0.9375rem;
+  }
+  .w-tile .site.mob {
+    width: 196px;
+    border: 7px solid #1d1d1f;
+    border-radius: 30px;
+    padding: 1.6rem 0.9rem;
+  }
+  @media (max-width: 860px) {
+    .w-task .stage {
+      min-height: 236px;
+    }
+  }
+</style>
