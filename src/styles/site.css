@@ -991,6 +991,10 @@ footer a {
     }
     .pc {
       animation: lift linear both;
+    }
+    /* A rule of its own: in one rule the CSS minifier folds the timeline into the
+       shorthand, which no browser accepts, and the parts never move. */
+    .tilt .pc {
       animation-timeline: --sc;
       animation-range: entry 40% cover 48%;
     }
