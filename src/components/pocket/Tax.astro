@@ -1,0 +1,121 @@
+---
+// The figures for the German tax form; a line with parts opens to show them.
+import Icon from '../Icon.astro';
+
+interface Line {
+  title: string;
+  term: string;
+  amount: string;
+  how?: [string, string][];
+}
+const lines: Line[] = [
+  {
+    title: 'Capital income',
+    term: 'Kapitalerträge',
+    amount: '€2,936.35',
+    how: [
+      ['Gains from selling stocks', '€2,802.28'],
+      ['All other income', '€134.07'],
+    ],
+  },
+  {
+    title: 'Allowance used',
+    term: 'In Anspruch genommener Sparer-Pauschbetrag',
+    amount: '€1,000.00',
+  },
+  { title: 'Tax withheld', term: 'Kapitalertragsteuer', amount: '€8.00' },
+  {
+    title: 'Solidarity surcharge',
+    term: 'Solidaritätszuschlag',
+    amount: '€0.44',
+  },
+];
+---
+
+<div class="dv ktax">
+  <div class="dbar">
+    <p class="kl">For Anlage KAP · 2025</p>
+    <p class="kl soft">Sample investor</p>
+  </div>
+  {lines.map((l) =>
+    l.how ? (
+      <details open>
+        <summary>
+          <span>
+            <b>{l.title}</b>
+            <small>{l.term}</small>
+          </span>
+          <b class="amt">{l.amount}</b>
+          <Icon name="chevron-down" />
+        </summary>
+        <dl>
+          {l.how.map(([dt, dd]) => (
+            <Fragment>
+              <dt>{dt}</dt>
+              <dd>{dd}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </details>
+    ) : (
+      <div class="tl0">
+        <span>
+          <b>{l.title}</b>
+          <small>{l.term}</small>
+        </span>
+        <b class="amt">{l.amount}</b>
+      </div>
+    ),
+  )}
+  <span class="pill p3">
+    <Icon name="badge-check" />
+    Allowance fully used
+  </span>
+</div>
+
+<style is:global>
+  .ktax details,
+  .ktax .tl0 {
+    border-top: 1px solid #e3e3dd;
+  }
+  .ktax summary,
+  .ktax .tl0 {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 0;
+    list-style: none;
+  }
+  .ktax summary {
+    cursor: pointer;
+  }
+  .ktax summary::-webkit-details-marker {
+    display: none;
+  }
+  .ktax summary .lu {
+    transition: transform 0.25s;
+    color: #5d5d58;
+  }
+  .ktax [open] summary .lu {
+    transform: rotate(180deg);
+  }
+  .ktax .tl0 {
+    padding-right: 2.1rem;
+  }
+  .ktax .amt {
+    font-size: 1.1875rem;
+  }
+  .ktax dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem 1rem;
+    background: #efefea;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1.1rem;
+  }
+  .ktax dd {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+</style>

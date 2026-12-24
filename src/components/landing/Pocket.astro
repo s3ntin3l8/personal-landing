@@ -1,9 +1,50 @@
 ---
 import AppName from '../AppName.astro';
+import Exploded from '../Exploded.astro';
 import LandingFoot from '../LandingFoot.astro';
+import holdings from '../../assets/captures/pocket/holdings-light-desktop.png';
 ---
 
 <section id="pocket">
   <AppName id="pocket" />
+  <h2>
+    Every asset.
+    <br />
+    One honest number.
+  </h2>
+  <p class="lede">
+    Equities, gold, bonds, funds and cash in one place. It knows German and
+    Indonesian tax, too.
+  </p>
+  <Exploded
+    image={holdings}
+    class="lt"
+    parts={[
+      {
+        at: [1.6, 9.6, 27.2, 37.5],
+        z: 120,
+        title: 'One total',
+        text: 'Every depot, person and currency, added up.',
+      },
+      {
+        at: [30.6, 34.1, 24.8, 27.3],
+        z: 200,
+        title: 'The holdings map',
+        text: 'Size is value, colour is gain or loss.',
+      },
+      {
+        at: [71.2, 9.6, 27.2, 46.5],
+        z: 130,
+        title: 'Every depot',
+        text: 'Brokers, savings, gold and funds, side by side.',
+      },
+      {
+        at: [1.6, 48.3, 27.2, 14.3],
+        z: 170,
+        title: 'Needs attention',
+        text: 'If a broker login expires, Pocket tells you.',
+      },
+    ]}
+  />
   <LandingFoot id="pocket" />
 </section>
