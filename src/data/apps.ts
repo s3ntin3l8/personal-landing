@@ -68,7 +68,7 @@ export const apps: App[] = [
     id: 'branchdam',
     name: 'branchDAM',
     line: 'Every export remembers its RAW.',
-    status: '85% sure, asking you',
+    status: '60% sure, asking you',
     lamp: 'hot',
     description:
       'branchDAM is a self-hosted photo and video library that traces every edit, proxy and export back to its original.',
