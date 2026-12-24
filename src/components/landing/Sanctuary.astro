@@ -1,9 +1,216 @@
 ---
+// The letter and everything in it is invented: a tenancy dispute between no real parties.
 import AppName from '../AppName.astro';
+import Feats from '../Feats.astro';
 import LandingFoot from '../LandingFoot.astro';
 ---
 
-<section id="sanctuary">
+<section class="grey sa" id="sanctuary">
   <AppName id="sanctuary" />
+  <h2>
+    A pile of letters.
+    <br />
+    Three things that matter.
+  </h2>
+  <p class="lede">
+    Sanctuary reads legal mail on your own machine. No document ever leaves it.
+  </p>
+  <div class="act">
+    <input class="st" type="checkbox" id="sx" aria-label="Show what matters" />
+    <label class="btn" for="sx">
+      <span class="so">Find what matters</span>
+      <span class="sn">Show the whole letter</span>
+    </label>
+  </div>
+  <div class="case">
+    <div class="pile">
+      <div class="sheet back2"></div>
+      <div class="sheet back"></div>
+      <article class="sheet">
+        <p>
+          <b>Re: Flat 4, Example Street 12</b>
+        </p>
+        <p>
+          Dear Sir or Madam, we refer to your letter of last month and to our
+          earlier correspondence in the above matter, the contents of which we
+          presume to be known.
+        </p>
+        <p>
+          Our client maintains the position already set out.{' '}
+          <mark class="k1">
+            The deposit of €2,400 was withheld because of damage to the floor.
+          </mark>{' '}
+          The handover record, which you signed, is attached for your
+          information.
+        </p>
+        <p>
+          Without prejudice and without acknowledging any legal obligation, our
+          client remains open to an amicable settlement.{' '}
+          <mark class="k2">We expect your written reply by 12 March.</mark> Any
+          later submission may be disregarded.
+        </p>
+        <p>
+          <mark class="k3">Our fees of €367.23 are to be borne by you.</mark> We
+          reserve the right to take further steps without additional notice.
+        </p>
+        <p>Yours faithfully</p>
+      </article>
+    </div>
+    <ul class="find">
+      <li class="k1">
+        <b>Contested claim</b>
+        <h4>Was the floor damaged?</h4>
+        <p>Their word against your handover record.</p>
+      </li>
+      <li class="k2">
+        <b>Deadline</b>
+        <h4>12 March</h4>
+        <p>A written reply, now on your calendar.</p>
+      </li>
+      <li class="k3">
+        <b>Cost</b>
+        <h4>€367.23</h4>
+        <p>Added to what this case could cost you.</p>
+      </li>
+    </ul>
+  </div>
+  <Feats
+    items={[
+      [
+        'A case as a graph',
+        'Who wrote what to whom: you, the court, the other side.',
+      ],
+      [
+        'Claims with evidence',
+        'Marked asserted, established, contested or refuted.',
+      ],
+      ['Local AI', 'The models run on your hardware, next to your files.'],
+    ]}
+  />
   <LandingFoot id="sanctuary" />
 </section>
+
+<style is:global>
+  .sa .case {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1040px;
+    margin: 3.5rem auto 0;
+  }
+  .sa .pile {
+    position: relative;
+    transition: transform 0.8s var(--ease);
+  }
+  .sa .sheet {
+    position: relative;
+    background: #fff;
+    padding: 3rem 2.75rem;
+    font:
+      1.0625rem/1.65 Georgia,
+      'Times New Roman',
+      serif;
+    box-shadow:
+      0 20px 40px -14px rgb(0 0 0 / 0.25),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+  .sa .sheet p + p {
+    margin-top: 1.1rem;
+  }
+  .sa .back,
+  .sa .back2 {
+    position: absolute;
+    inset: 0;
+    transform: rotate(2.2deg);
+  }
+  .sa .back2 {
+    transform: rotate(-3deg);
+  }
+  .sa .sheet p {
+    transition: color 0.5s;
+  }
+  .sa mark {
+    background: none;
+    color: inherit;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    padding: 0.1em 0.15em;
+    margin: 0 -0.15em;
+    transition:
+      background 0.5s,
+      color 0.5s;
+  }
+  .sa:has(#sx:checked) .sheet p {
+    color: #c4c4ca;
+  }
+  .sa:has(#sx:checked) mark {
+    color: #000;
+    background: #ffd2bd;
+  }
+  .sa .find {
+    display: grid;
+    gap: 1rem;
+  }
+  .sa .find li {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.35rem 1.6rem;
+    opacity: 0;
+    transform: translateX(-60px) scale(0.96);
+    transition:
+      opacity 0.4s,
+      transform 0.7s var(--ease);
+    visibility: hidden;
+  }
+  .sa:has(#sx:checked) .find li {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+  }
+  .sa:has(#sx:checked) .find .k2 {
+    transition-delay: 0.12s;
+  }
+  .sa:has(#sx:checked) .find .k3 {
+    transition-delay: 0.24s;
+  }
+  .sa .find b {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #b83a00;
+  }
+  .sa .find h4 {
+    font-size: 1.5rem;
+    letter-spacing: -0.022em;
+    margin-top: 0.15rem;
+  }
+  .sa .find p {
+    color: var(--mute);
+  }
+  .sa .sn,
+  .sa:has(#sx:checked) .so {
+    display: none;
+  }
+  .sa:has(#sx:checked) .sn {
+    display: inline;
+  }
+  @media (min-width: 861px) {
+    .sa:not(:has(#sx:checked)) .pile {
+      transform: translateX(42%);
+    }
+  }
+  @media (max-width: 860px) {
+    .sa .case {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+    }
+    .sa .sheet {
+      padding: 1.75rem 1.4rem;
+      font-size: 1rem;
+    }
+    .sa:not(:has(#sx:checked)) .find {
+      display: none;
+    }
+  }
+</style>

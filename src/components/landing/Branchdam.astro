@@ -1,9 +1,383 @@
 ---
 import AppName from '../AppName.astro';
+import Cut from '../Cut.astro';
+import Feats from '../Feats.astro';
 import LandingFoot from '../LandingFoot.astro';
+import States from '../States.astro';
+import queue from '../../assets/captures/branchdam-mobile/audit-queue.png';
+
+// The two photos are rectangles of the phone's review queue (1170x2532).
+const crop = (y: number): [number, number, number, number] => [
+  (35 / 1170) * 100,
+  (y / 2532) * 100,
+  (1100 / 1170) * 100,
+  (590 / 2532) * 100,
+];
+const photo = { n1: crop(412), n2: crop(1330) };
+
+type Id = 'r1' | 'r2' | 'r3' | 'j' | 'l' | 'e' | 'p';
+interface Node {
+  role: string;
+  file: string;
+  x: number;
+  y: number;
+  /** Left out for the edit list, which is text. */
+  image?: keyof typeof photo;
+  filter?: string;
+  /** States that light it up. */
+  hit: string;
+  /** Its own radio, if it can be picked. */
+  pick?: string;
+}
+const nodes: Record<Id, Node> = {
+  r1: {
+    role: 'Camera RAW',
+    file: 'DSC01101.ARW',
+    x: 10,
+    y: 17,
+    image: 'n1',
+    filter: 'saturate(.25) contrast(.78) brightness(1.1)',
+    hit: 'np ne nj nl',
+  },
+  r2: {
+    role: 'Camera RAW',
+    file: 'DSC01102.ARW',
+    x: 10,
+    y: 50,
+    image: 'n1',
+    filter: 'saturate(.2) contrast(.75) brightness(.9)',
+    hit: 'nl',
+  },
+  r3: {
+    role: 'Camera RAW',
+    file: 'DSC01103.ARW',
+    x: 10,
+    y: 83,
+    image: 'n1',
+    filter: 'saturate(.2) contrast(.8) brightness(.7)',
+    hit: 'nl',
+  },
+  j: {
+    role: 'Camera JPEG',
+    file: 'DSC01101.JPG',
+    x: 37,
+    y: 50,
+    image: 'n1',
+    hit: 'nj',
+    pick: 'nj',
+  },
+  l: {
+    role: 'Edit list',
+    file: 'dolomites-selects.edl',
+    x: 37,
+    y: 83,
+    hit: 'nl',
+    pick: 'nl',
+  },
+  e: {
+    role: 'Edit',
+    file: 'DSC01101_edit.jpg',
+    x: 63,
+    y: 17,
+    image: 'n2',
+    filter: 'saturate(1.3) contrast(1.08)',
+    hit: 'np ne',
+    pick: 'ne',
+  },
+  p: {
+    role: 'Proxy',
+    file: 'DSC01101_proxy.mp4',
+    x: 90,
+    y: 50,
+    image: 'n2',
+    filter: 'saturate(1.15)',
+    hit: 'np',
+    pick: 'np',
+  },
+};
+
+const edges: [from: Id, to: Id, hit: string, cls?: string][] = [
+  ['r1', 'j', 'nj'],
+  ['r1', 'e', 'np ne'],
+  ['j', 'e', '', 'weak'],
+  ['e', 'p', 'np', 'weak ask'],
+  ['r1', 'l', 'nl'],
+  ['r2', 'l', 'nl'],
+  ['r3', 'l', 'nl'],
+];
+const curve = (a: Node, b: Node) => {
+  const mid = (a.x + b.x) / 2;
+  return `M${a.x} ${a.y}C${mid} ${a.y} ${mid} ${b.y} ${b.x} ${b.y}`;
+};
+
+const picks = [
+  { id: 'np', label: 'Proxy' },
+  { id: 'ne', label: 'Edit' },
+  { id: 'nj', label: 'Camera JPEG' },
+  { id: 'nl', label: 'Edit list' },
+];
+const lit = picks
+  .map(
+    ({ id }) =>
+      `.bd:has(#${id}:checked) path[data-hit~=${id}]{stroke:var(--sig);stroke-width:3;opacity:1}` +
+      `.bd:has(#${id}:checked) .nd[data-hit~=${id}]>*{opacity:1}` +
+      `.bd:has(#${id}:checked) .nd[for=${id}] .pic{outline:3px solid var(--sig);outline-offset:3px}`,
+  )
+  .join('');
 ---
 
-<section id="branchdam">
+<section class="bd" id="branchdam">
   <AppName id="branchdam" />
+  <h2>
+    Every export
+    <br />
+    remembers its RAW.
+  </h2>
+  <p class="lede">Pick a file and see where it came from.</p>
+  <States scope="bd" ids={picks.map((p) => p.id)} />
+  {picks.map((p, i) => (
+    <input
+      class="st"
+      type="radio"
+      name="bd"
+      id={p.id}
+      aria-label={p.label}
+      checked={i === 0}
+    />
+  ))}
+  <input class="st" type="checkbox" id="cf" aria-label="Link confirmed" />
+  <div class="graph">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      {edges.map(([a, b, hit, cls]) => (
+        <path class={cls} data-hit={hit} d={curve(nodes[a], nodes[b])} />
+      ))}
+    </svg>
+    {Object.values(nodes).map((n) => {
+      const Tag = n.pick ? 'label' : 'div';
+      return (
+        <Tag
+          class:list={['nd', n.pick && 'pick']}
+          data-hit={n.hit}
+          for={n.pick}
+          style={`left:${n.x}%;top:${n.y}%`}
+        >
+          {n.image ? (
+            <span class="pic">
+              <Cut
+                image={queue}
+                at={photo[n.image]}
+                width={1170}
+                style={n.filter && `filter:${n.filter}`}
+              />
+            </span>
+          ) : (
+            <span class="pic edl">
+              001 DSC01101
+              <br />
+              002 DSC01102
+              <br />
+              003 DSC01103
+            </span>
+          )}
+          <b>{n.role}</b>
+          <small>{n.file}</small>
+        </Tag>
+      );
+    })}
+  </div>
+  <div class="say">
+    <p data-on="np">
+      <span class="unc">
+        This proxy probably came from the edit, but branchDAM is only{' '}
+        <b>60% sure</b>. So it asks.
+      </span>
+      <span class="con">
+        Confirmed. The proxy now traces to its RAW through the edit.
+      </span>
+    </p>
+    <p data-on="ne">
+      This edit came from DSC01101.ARW. <b>95% sure.</b>
+    </p>
+    <p data-on="nj">
+      The camera JPEG belongs to DSC01101.ARW. <b>90% sure.</b>
+    </p>
+    <p data-on="nl">
+      The edit list names three RAWs, so there is nothing to guess. <b>100%.</b>
+    </p>
+    <span data-on="np">
+      <label class="btn unc" for="cf">
+        Confirm the link
+      </label>
+      <label class="btn quiet con" for="cf">
+        Undo
+      </label>
+    </span>
+  </div>
+  <Feats
+    items={[
+      [
+        'Reads your edit files',
+        'Edit lists and project files are the strongest evidence for a link.',
+      ],
+      [
+        'Asks when unsure',
+        'Weak matches wait in a review queue, on the desktop or on Android.',
+      ],
+      ['Frees space safely', 'Nothing is reclaimed until a hash check passes.'],
+    ]}
+  />
   <LandingFoot id="branchdam" />
 </section>
+
+<style is:inline set:html={lit}></style>
+
+<style is:global>
+  .bd:has(.st:focus-visible) .graph {
+    outline: 3px solid var(--sig);
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+  .bd .graph {
+    position: relative;
+    height: 640px;
+    max-width: 1040px;
+    margin: 3.5rem auto 0;
+  }
+  .bd .graph svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .bd .graph path {
+    fill: none;
+    stroke: #b9b9c0;
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+    transition: stroke 0.3s;
+  }
+  .bd .graph .weak {
+    stroke-dasharray: 6 7;
+  }
+  .bd:has(#cf:checked) .ask {
+    stroke-dasharray: none;
+  }
+  .bd .nd {
+    position: absolute;
+    width: 196px;
+    transform: translate(-50%, -68px);
+    text-align: center;
+  }
+  .bd .nd > * {
+    position: relative;
+    opacity: 0.42;
+    transition: opacity 0.3s;
+  }
+  .bd .nd::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    border-radius: 14px;
+  }
+  .bd .nd.pick {
+    cursor: pointer;
+  }
+  .bd .nd.pick:hover > * {
+    opacity: 1;
+  }
+  /* The photo is cut wider than its frame and centred, so it covers it. */
+  .bd .nd .pic {
+    display: flex;
+    justify-content: center;
+    height: 124px;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 16px 28px -10px rgb(0 0 0 / 0.4);
+    transition: transform 0.35s var(--ease);
+  }
+  .bd .nd .pic > div {
+    flex: none;
+    height: 100%;
+  }
+  .bd .nd.pick:hover .pic {
+    transform: translateY(-4px);
+  }
+  .bd .nd .edl {
+    background: #1d1d1f;
+    color: #d6d6db;
+    font:
+      0.875rem/1.75 'IBM Plex Mono',
+      ui-monospace,
+      monospace;
+    display: grid;
+    place-content: center;
+  }
+  .bd .nd b {
+    display: block;
+    margin-top: 0.55rem;
+    font-weight: 600;
+  }
+  .bd .nd small {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--mute);
+  }
+  .bd .say {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    max-width: 1040px;
+    min-height: 104px;
+    margin: 1.5rem auto 0;
+    padding: 1.4rem 1.75rem;
+    background: #f5f5f7;
+    border-radius: 22px;
+    /* 1.25rem in the mockup; the site's Inter is wider and would wrap. */
+    font-size: 1.1875rem;
+    letter-spacing: -0.012em;
+  }
+  .bd .say b {
+    font-weight: 650;
+  }
+  .bd .say .btn {
+    font-size: 1.0625rem;
+    white-space: nowrap;
+  }
+  .bd:has(#cf:checked) .unc,
+  .bd:not(:has(#cf:checked)) .con {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .bd .graph {
+      height: 390px;
+      margin-top: 2.5rem;
+    }
+    .bd .nd {
+      width: 78px;
+      transform: translate(-50%, -28px);
+    }
+    .bd .nd .pic {
+      height: 56px;
+      border-radius: 9px;
+    }
+    .bd .nd small {
+      display: none;
+    }
+    .bd .nd b {
+      font-size: 0.75rem;
+      line-height: 1.2;
+      margin-top: 0.4rem;
+    }
+    .bd .nd .edl {
+      font-size: 0.5625rem;
+    }
+    .bd .say {
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 1.125rem;
+    }
+  }
+</style>

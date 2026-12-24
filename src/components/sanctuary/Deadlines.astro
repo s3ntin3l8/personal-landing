@@ -1,0 +1,79 @@
+---
+import Panel from '../Panel.astro';
+---
+
+<Panel theme="t-sa" class="w-clock">
+  <p class="kl" slot="bar">
+    Deadlines
+  </p>
+  <ul class="rows dl">
+    <li>
+      <b class="day">
+        29<small>May</small>
+      </b>
+      <span>
+        <b>Comment on the expert report</b>
+        <small>Found in the court’s letter</small>
+      </span>
+    </li>
+    <li>
+      <b class="day">
+        16<small>June</small>
+      </b>
+      <span>
+        <b>Hearing</b>
+        <small>Found in the summons</small>
+      </span>
+    </li>
+  </ul>
+  <div class="cost">
+    <p class="kl">What this could cost</p>
+    <p class="big">€967.23</p>
+    <div class="meter two">
+      <i class="us" style="width:62%"></i>
+    </div>
+    <dl class="tri">
+      <div>
+        <dt>Paid</dt>
+        <dd>€600.00</dd>
+      </div>
+      <div>
+        <dt>Open</dt>
+        <dd>€367.23</dd>
+      </div>
+    </dl>
+  </div>
+</Panel>
+
+<style is:global>
+  .w-clock .day {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    background: var(--ps);
+    font-size: 1.5rem;
+    line-height: 1;
+    flex: none;
+  }
+  .w-clock .day small {
+    font-size: 0.875rem;
+  }
+  .w-clock .cost {
+    background: var(--ps);
+    border-radius: 18px;
+    padding: 1.2rem 1.3rem;
+    margin-top: 0.8rem;
+  }
+  .w-clock .cost .big {
+    font-size: 2.6rem;
+    margin-top: 0.3rem;
+  }
+  .w-clock .cost .meter {
+    background: #cfd9dd;
+  }
+  .w-clock .cost .tri {
+    grid-template-columns: auto auto;
+  }
+</style>

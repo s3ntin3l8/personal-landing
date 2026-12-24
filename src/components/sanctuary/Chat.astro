@@ -1,0 +1,46 @@
+---
+import Panel from '../Panel.astro';
+import Icon from '../Icon.astro';
+---
+
+<Panel theme="t-sa" class="w-chat">
+  <Fragment slot="bar">
+    <p class="kl">Ask about this case</p>
+    <p class="kl soft">Local model</p>
+  </Fragment>
+  <div class="chat">
+    <p class="q">What do we have against the floor claim?</p>
+    <p class="a">
+      Two documents. The handover record lists no damage, and the expert calls
+      the scratches normal wear.
+      <span class="cites">
+        <i>
+          <Icon name="file-text" />
+          Handover record
+        </i>
+        <i>
+          <Icon name="file-text" />
+          Expert on the floor
+        </i>
+      </span>
+    </p>
+  </div>
+</Panel>
+
+<style is:global>
+  .w-chat .cites {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+  }
+  .w-chat .cites i {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #fff;
+    border-radius: 99px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.9375rem;
+  }
+</style>

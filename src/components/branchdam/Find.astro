@@ -1,0 +1,150 @@
+---
+import Panel from '../Panel.astro';
+import Tabs from '../Tabs.astro';
+import Icon from '../Icon.astro';
+import Cut from '../Cut.astro';
+import queue from '../../assets/captures/branchdam-mobile/audit-queue.png';
+
+const hit = (y: number, file: string) => ({
+  file,
+  at: [
+    (35 / 1170) * 100,
+    (y / 2532) * 100,
+    (1100 / 1170) * 100,
+    (590 / 2532) * 100,
+  ] as [number, number, number, number],
+});
+const hits = [hit(412, 'DSC01101.ARW'), hit(1330, 'DSC01101_edit.jpg')];
+---
+
+<Panel theme="t-bd" class="w-find">
+  <Tabs
+    slot="bar"
+    scope="w-find"
+    items={[
+      { id: 'ba1', label: 'What it shows' },
+      { id: 'ba2', label: 'What was said' },
+      { id: 'ba3', label: 'What a sign says' },
+    ]}
+  />
+  <div data-on="ba1">
+    <p class="field">
+      <Icon name="search" />
+      first light over a ridge
+    </p>
+    <div class="hits">
+      {hits.map((h) => (
+        <figure>
+          <div class="shot">
+            <Cut image={queue} at={h.at} width={1170} />
+          </div>
+          <figcaption>{h.file}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+  <div data-on="ba2">
+    <p class="field">
+      <Icon name="search" />
+      basecamp
+    </p>
+    <p class="quote">
+      <b>0:42</b>
+      <span>
+        “We’ll reach the <mark>basecamp</mark> before it gets dark.”
+      </span>
+    </p>
+    <p class="quote">
+      <b>3:10</b>
+      <span>
+        “That’s the <mark>basecamp</mark>, down there.”
+      </span>
+    </p>
+  </div>
+  <div data-on="ba3">
+    <p class="field">
+      <Icon name="search" />
+      Rifugio
+    </p>
+    <div class="sign">
+      <p>
+        RIFUGIO<small>2 h 15</small>
+      </p>
+    </div>
+  </div>
+</Panel>
+
+<style is:global>
+  .w-find > div[data-on] {
+    min-height: 262px;
+  }
+  .w-find .field {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid #c5c5d2;
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+  }
+  .w-find .field .lu {
+    color: var(--pm);
+  }
+  .w-find .hits {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .w-find .shot {
+    display: flex;
+    justify-content: center;
+    aspect-ratio: 1.35;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .w-find .shot > div {
+    flex: none;
+    height: 100%;
+  }
+  .w-find figcaption {
+    font-size: 0.9375rem;
+    color: var(--pm);
+    margin-top: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+  .w-find .quote {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr;
+    background: var(--ps);
+    border-radius: 14px;
+    padding: 1.1rem 1.2rem;
+    margin-top: 0.9rem;
+  }
+  .w-find .quote b {
+    color: var(--pa);
+  }
+  .w-find .sign {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    margin-top: 1rem;
+    border-radius: 14px;
+    background: linear-gradient(#7fa6bf, #c9d9dd 60%, #5f7763 60%);
+  }
+  .w-find .sign p {
+    background: #8b1e1e;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+    padding: 0.7rem 1.4rem;
+    border-radius: 4px;
+    outline: 3px solid var(--sig);
+    outline-offset: 5px;
+    text-align: center;
+  }
+  .w-find .sign small {
+    color: #fff;
+    letter-spacing: 0;
+  }
+</style>
