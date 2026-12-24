@@ -1,53 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
+import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 ---
 
 <Base title="Impressum · Björn Hansen" description="Impressum" noindex>
-  <Header />
-  <main lang="de" class="max-w-3xl px-5 pb-32 pt-16 md:px-10">
-    <h1 class="display hyphens-auto text-[clamp(3rem,9vw,7rem)] break-words">
-      Impressum
-    </h1>
-    <div class="mt-12 space-y-10 leading-relaxed text-mute">
-      <section>
-        <h2 class="label border-t border-line pt-3 !text-ink">
-          Angaben gemäß § 5 DDG
-        </h2>
-        <p class="mt-2">
-          Björn Hansen
-          <br />
-          Hauptstr. 32b
-          <br />
-          85120 Hepberg
-          <br />
-          Deutschland
-        </p>
-      </section>
-      <section>
-        <h2 class="label border-t border-line pt-3 !text-ink">Kontakt</h2>
-        <p class="mt-2">
-          E-Mail:
-          <a
-            class="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-signal"
-            href="mailto:admin@s3ntin3l8.de"
-          >
-            admin@s3ntin3l8.de
-          </a>
-        </p>
-      </section>
-      <section>
-        <h2 class="label border-t border-line pt-3 !text-ink">
-          Haftung für Inhalte und Links
-        </h2>
-        <p class="mt-2">
-          Dies ist eine private, nicht-kommerzielle Website. Für die Inhalte
-          externer Links, etwa zu GitHub und LinkedIn, sind ausschließlich deren
-          Betreiber verantwortlich.
-        </p>
-      </section>
-    </div>
+  <Nav links={[]} source="https://github.com/s3ntin3l8" sourceLabel="GitHub" />
+  <main lang="de" class="legal">
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      Björn Hansen
+      <br />
+      Hauptstr. 32b
+      <br />
+      85120 Hepberg
+      <br />
+      Deutschland
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>
+      E-Mail: <a href="mailto:admin@s3ntin3l8.de">admin@s3ntin3l8.de</a>
+    </p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>
+      Dies ist eine private, nicht-kommerzielle Website. Für die Inhalte
+      externer Links, etwa zu GitHub und LinkedIn, sind ausschließlich deren
+      Betreiber verantwortlich.
+    </p>
   </main>
   <Footer />
 </Base>
