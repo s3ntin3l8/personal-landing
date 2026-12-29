@@ -1,0 +1,55 @@
+---
+import AppName from '../AppName.astro';
+import Exploded from '../Exploded.astro';
+import LandingFoot from '../LandingFoot.astro';
+import home from '../../assets/captures/aerie/home-dark-desktop.png';
+---
+
+<section class="dark navy ae" id="aerie">
+  <AppName id="aerie" />
+  <h2>
+    “Is Plex down?”
+    <br />
+    Answered.
+  </h2>
+  <p class="lede">Your whole media stack on one page, so nobody has to ask.</p>
+  <Exploded
+    image={home}
+    parts={[
+      {
+        at: [6.1, 25.9, 30, 22.4],
+        z: 170,
+        title: 'Uptime, per service',
+        text: 'Thirty days of checks and the latest response time.',
+      },
+      {
+        at: [6.1, 64.4, 56.5, 27.9],
+        z: 170,
+        title: 'What’s coming',
+        text: 'New films and episodes, by release date.',
+      },
+      {
+        at: [71.4, 13.6, 26.8, 4.4],
+        z: 150,
+        title: 'Who’s watching, live',
+        text: 'How many streams are running and the bandwidth they use.',
+      },
+      {
+        at: [67.8, 93.7, 30, 6.2],
+        z: 190,
+        title: 'Requests, settled here',
+        text: 'Approve or decline what your family asks for.',
+      },
+    ]}
+  />
+  <LandingFoot id="aerie" />
+</section>
+
+<style is:global>
+  .ae .tilt {
+    transform: rotateX(24deg) rotateY(20deg) rotateZ(-5deg) scale(0.9);
+  }
+  .ae .tilt .full {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14);
+  }
+</style>

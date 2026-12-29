@@ -1,0 +1,73 @@
+---
+import Panel from '../Panel.astro';
+import Toggle from '../Toggle.astro';
+
+const requests = [
+  { id: 'aq1', title: 'Under the Tin Moon', kind: 'Film', who: 'Dev' },
+  { id: 'aq2', title: 'Brightwater Station', kind: 'Series', who: 'Ben' },
+  { id: 'aq3', title: 'Paper Cranes', kind: 'Series', who: 'Finn' },
+];
+// A poster colour that stays the same for the same title.
+const hue = (s: string) =>
+  [...s].reduce((sum, c) => sum + c.charCodeAt(0), 0) % 360;
+---
+
+<Panel theme="t-ae" class="w-req">
+  <Fragment slot="bar">
+    <p class="kl">Waiting for you</p>
+    <p class="kl soft">3 requests</p>
+  </Fragment>
+  <ul class="rows">
+    {requests.map((r) => (
+      <li>
+        <i class="ps" style={`--h:${hue(r.title)}`} />
+        <span>
+          <b>{r.title}</b>
+          <small>
+            {r.kind}, for {r.who}
+          </small>
+        </span>
+        <Toggle
+          id={r.id}
+          off="Approve"
+          on="Approved"
+          label={`${r.title} approved`}
+        />
+      </li>
+    ))}
+  </ul>
+</Panel>
+
+<style is:global>
+  .w-req .go {
+    margin: 0;
+    min-width: 7.5rem;
+  }
+  .w-req .st:checked + .go {
+    background: var(--ps);
+    color: #4cd695;
+  }
+  .w-req .st:checked + .go .yesd {
+    display: flex;
+  }
+  .w-req .st:checked + .go .no {
+    display: none;
+  }
+  .w-req .ps {
+    width: 40px;
+    height: 58px;
+    border-radius: 7px;
+    flex: none;
+    background: linear-gradient(
+      150deg,
+      hsl(var(--h) 75% 66%),
+      hsl(var(--h) 55% 24%)
+    );
+  }
+  @media (max-width: 860px) {
+    .w-req .go {
+      min-width: 6.6rem;
+      padding: 0 0.8rem;
+    }
+  }
+</style>

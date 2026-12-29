@@ -1,0 +1,20 @@
+---
+// A one-way-looking button that is a checkbox underneath: `off` before, `on` after.
+import Icon from './Icon.astro';
+interface Props {
+  id: string;
+  off: string;
+  on: string;
+  label: string;
+}
+const { id, off, on, label } = Astro.props;
+---
+
+<input class="st" type="checkbox" id={id} aria-label={label} />
+<label class="go" for={id}>
+  <span class="no">{off}</span>
+  <span class="yesd">
+    <Icon name="check" />
+    {on}
+  </span>
+</label>

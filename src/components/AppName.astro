@@ -1,0 +1,12 @@
+---
+import { appById, type AppId } from '../data/apps';
+interface Props {
+  id: AppId;
+}
+const app = appById(Astro.props.id);
+---
+
+<div class="nm">
+  <img class:list={['ic', `l-${app.id}`]} src={app.logo.src} alt="" />
+  {app.name}
+</div>

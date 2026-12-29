@@ -1,0 +1,38 @@
+---
+// Last section of an app page: the remaining features, the facts, the links out.
+import Icon from './Icon.astro';
+import { appById, type AppId } from '../data/apps';
+interface Props {
+  id: AppId;
+  anchor: string;
+  items: { icon: string; title: string; text: string }[];
+  spec: [term: string, value: string][];
+  tone?: string;
+}
+const { id, anchor, items, spec, tone = '' } = Astro.props;
+---
+
+<section class={tone} id={anchor}>
+  <h2>And the rest of it.</h2>
+  <ul class="moreg">
+    {items.map((i) => (
+      <li>
+        <Icon name={i.icon} />
+        <h3>{i.title}</h3>
+        <p>{i.text}</p>
+      </li>
+    ))}
+  </ul>
+  <dl class="spec">
+    {spec.map(([dt, dd]) => (
+      <div>
+        <dt>{dt}</dt>
+        <dd>{dd}</dd>
+      </div>
+    ))}
+  </dl>
+  <div class="foot">
+    <a href="/">Björn Hansen</a>
+    <a href={appById(id).source}>Source on GitHub</a>
+  </div>
+</section>

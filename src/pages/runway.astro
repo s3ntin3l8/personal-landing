@@ -1,0 +1,449 @@
+---
+import Base from '../layouts/Base.astro';
+import AppName from '../components/AppName.astro';
+import Cut from '../components/Cut.astro';
+import Exploded from '../components/Exploded.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import More from '../components/More.astro';
+import Nav from '../components/Nav.astro';
+import Panel from '../components/Panel.astro';
+import Phones from '../components/Phones.astro';
+import Split from '../components/Split.astro';
+import Tabs from '../components/Tabs.astro';
+import Toggle from '../components/Toggle.astro';
+import { appById } from '../data/apps';
+import dashboard from '../assets/captures/runway/dashboard-dark-desktop.png';
+import insights from '../assets/captures/runway/insights-dark-desktop.png';
+import mHome from '../assets/captures/runway/dashboard-dark-mobile.png';
+import mProvider from '../assets/captures/runway/provider-dark-mobile.png';
+import mInsights from '../assets/captures/runway/insights-dark-mobile.png';
+
+const app = appById('runway');
+
+const windows = [
+  {
+    id: 'ra1',
+    label: 'Weekly',
+    used: 61,
+    due: 68,
+    end: 89,
+    resets: '2 days 6 h',
+    pace: '7% under pace',
+  },
+  {
+    id: 'ra2',
+    label: 'Session',
+    used: 48,
+    due: 72,
+    end: 66,
+    resets: '1 h 25 min',
+    pace: '24% under pace',
+  },
+  {
+    id: 'ra3',
+    label: 'Weekly, Sonnet',
+    used: 37,
+    due: 68,
+    end: 54,
+    resets: '2 days 6 h',
+    pace: '31% under pace',
+  },
+];
+
+const usage = [
+  {
+    id: 'rb1',
+    label: 'Last 7 days',
+    tiles: [
+      ['Tokens', '85.75M'],
+      ['Estimated cost', '$69.55'],
+    ],
+  },
+  {
+    id: 'rb2',
+    label: 'All time',
+    tiles: [
+      ['Tokens', '747.27M'],
+      ['Estimated cost', '$620.13'],
+      ['Sessions', '1,002'],
+      ['From cache', '88%'],
+    ],
+  },
+];
+
+const legend = [
+  ['ChatGPT', '#5b63d3'],
+  ['Gemini', '#4da6ff'],
+  ['Ollama', '#41b37f'],
+  ['opencode', '#e8a33a'],
+  ['Claude', '#e0609f'],
+];
+
+const machines = [
+  { name: 'demo-workstation', os: 'Linux' },
+  { name: 'demo-mbp', os: 'macOS' },
+];
+
+const providers = [
+  'Claude',
+  'Claude Console',
+  'ChatGPT and Codex',
+  'Gemini',
+  'GitHub Copilot',
+  'OpenRouter',
+  'DeepSeek',
+  'MiniMax',
+  'Ollama',
+  'opencode',
+  'zAI',
+  'Kimi API',
+  'Kimi Coding',
+  'Kimi K2',
+  'xAI',
+  'Antigravity',
+];
+---
+
+<Base
+  title={`${app.name} · Björn Hansen`}
+  description={app.description}
+  tone="black"
+>
+  <Nav
+    links={[
+      { href: '#r-pace', label: 'Pace' },
+      { href: '#r-use', label: 'Usage' },
+      { href: '#r-fleet', label: 'Fleet' },
+      { href: '#r-prov', label: 'Providers' },
+      { href: '#r-more', label: 'More' },
+    ]}
+    source={app.source}
+    dark
+  />
+  <main>
+    <section class="khero dark">
+      <AppName id="runway" />
+      <h1>
+        Know you’ll run dry
+        <br />
+        before you do.
+      </h1>
+      <p class="lede">
+        Every AI subscription you pay for, with what’s left and when it’s gone.
+      </p>
+      <Exploded
+        image={dashboard}
+        class="rwb"
+        parts={[
+          {
+            at: [17.7, 12.5, 26.2, 17.4],
+            z: 200,
+            title: 'Trouble on top',
+            text: 'Whatever runs out first comes first, with the time it has left.',
+          },
+          {
+            at: [71.6, 12.5, 26.3, 17.4],
+            z: 130,
+            title: 'Early warnings',
+            text: 'A limit twelve days away still gets a flag.',
+          },
+          {
+            at: [17.7, 50.6, 39.8, 8.3],
+            z: 170,
+            title: 'What it will cost',
+            text: 'This month so far, and where the month will end.',
+          },
+          {
+            at: [44.6, 63.6, 26.3, 19.2],
+            z: 110,
+            title: 'Every subscription',
+            text: 'All plans in one list, in the order you choose.',
+          },
+        ]}
+      />
+    </section>
+
+    <Split
+      tone="dark dk2"
+      id="r-pace"
+      title={'61% used.\nIs that good?'}
+      lede="A percentage alone can’t tell you. Runway also shows where you should be by now."
+      points={[
+        {
+          icon: 'gauge',
+          title: 'Pace.',
+          text: 'Ahead of the line, slow down. Behind it, you have room.',
+        },
+        {
+          icon: 'trending-up',
+          title: 'Forecast.',
+          text: 'Your recent usage, continued to the next reset.',
+        },
+        {
+          icon: 'layers',
+          title: 'Every window.',
+          text: 'Session, week and per-model limits, each with its own clock.',
+        },
+      ]}
+    >
+      <Panel
+        theme="t-rw"
+        class="w-pace"
+        pill={{ icon: 'flag', text: 'White line: where you should be' }}
+      >
+        <Fragment slot="bar">
+          <p class="kl">Claude</p>
+          <p class="kl soft">Quota windows</p>
+        </Fragment>
+        <Tabs scope="w-pace" items={windows} />
+        {windows.map((w) => (
+          <div data-on={w.id}>
+            <p class="big">
+              {w.used}%<small>used</small>
+            </p>
+            <div class="meter">
+              <i class="pj" style={`width:${w.end}%`} />
+              <i class="us" style={`width:${w.used}%`} />
+              <i class="mk0" style={`left:${w.due}%`} />
+            </div>
+            <dl class="tri">
+              <div>
+                <dt>Pace</dt>
+                <dd class="gr">{w.pace}</dd>
+              </div>
+              <div>
+                <dt>At the reset</dt>
+                <dd class="am">{w.end}%</dd>
+              </div>
+              <div>
+                <dt>Resets in</dt>
+                <dd>{w.resets}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </Panel>
+    </Split>
+
+    <Split
+      tone="dark"
+      id="r-use"
+      title="So that’s where it went."
+      lede="Every message counts towards your history, so you can look back as far as you’ve been running it."
+      points={[
+        {
+          icon: 'folder',
+          title: 'By project.',
+          text: 'And by branch, session, tool, model or machine.',
+        },
+        {
+          icon: 'coins',
+          title: 'In real money.',
+          text: 'See what your flat rate would have cost per token.',
+        },
+        {
+          icon: 'history',
+          title: 'Any range.',
+          text: 'From the last 24 hours to a period you choose.',
+        },
+      ]}
+      flip
+    >
+      <Panel theme="t-rw" class="w-use">
+        <Tabs slot="bar" scope="w-use" items={usage} />
+        {usage.map((u) => (
+          <dl class="tiles" data-on={u.id}>
+            {u.tiles.map(([term, value]) => (
+              <div>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+        <Cut
+          image={insights}
+          at={[22.25, 58.1, 74.1, 27.4]}
+          class="bars"
+          alt="Tokens per hour over seven days, stacked by provider"
+        />
+        <p class="legend">
+          {legend.map(([name, color]) => (
+            <span>
+              <i style={`background:${color}`} />
+              {name}
+            </span>
+          ))}
+        </p>
+      </Panel>
+    </Split>
+
+    <Split
+      tone="dark dk2"
+      id="r-fleet"
+      title={'One dashboard.\nEvery machine.'}
+      lede="A small helper on each computer reads your local logins and usage, and reports home."
+      points={[
+        {
+          icon: 'link',
+          title: 'Paired by link.',
+          text: 'Add a machine with a link that works only once.',
+        },
+        {
+          icon: 'refresh-cw',
+          title: 'Updated from here.',
+          text: 'See who is behind and update them together.',
+        },
+        {
+          icon: 'key-round',
+          title: 'Logins that last.',
+          text: 'If you like, it renews them before they lapse.',
+        },
+      ]}
+    >
+      <Panel theme="t-rw" class="w-fleet">
+        <Fragment slot="bar">
+          <p class="kl">Fleet</p>
+          <p class="kl soft">2 machines</p>
+        </Fragment>
+        <ul class="rows">
+          {machines.map((m) => (
+            <li>
+              <Icon name="monitor" />
+              <span>
+                <b>{m.name}</b>
+                <small>{m.os}, seen just now</small>
+              </span>
+              <em class="no am">v3.0.0</em>
+              <em class="yesd gr">v3.1.0</em>
+            </li>
+          ))}
+        </ul>
+        <Toggle
+          id="rf"
+          off="Update all"
+          on="Up to date"
+          label="Machines updated"
+        />
+      </Panel>
+    </Split>
+
+    <section class="dark" id="r-prov">
+      <h2>Sixteen providers. One list.</h2>
+      <p class="lede">
+        If one source fails, Runway tries the next. If all fail, you see an
+        error instead of an old number.
+      </p>
+      <ul class="chips">
+        {providers.map((p) => (
+          <li>{p}</li>
+        ))}
+      </ul>
+    </section>
+
+    <Phones
+      tone="dark dk2"
+      title="Check before you start."
+      lede="It installs on your phone from the browser."
+      shots={[
+        { image: mHome, alt: 'Runway home on a phone' },
+        { image: mProvider, alt: 'Runway provider page on a phone' },
+        { image: mInsights, alt: 'Runway insights on a phone' },
+      ]}
+    />
+
+    <More
+      id="runway"
+      anchor="r-more"
+      tone="dark"
+      items={[
+        {
+          icon: 'bell-ring',
+          title: 'Alerts',
+          text: 'To Discord or Slack, when a limit gets close or a login expires.',
+        },
+        {
+          icon: 'activity',
+          title: 'Unusual days',
+          text: 'Today is compared with the past thirty.',
+        },
+        {
+          icon: 'arrow-up-down',
+          title: 'Your order',
+          text: 'Drag the providers the way you want them.',
+        },
+        {
+          icon: 'stethoscope',
+          title: 'Data health',
+          text: 'Finds inconsistent records and previews the fix.',
+        },
+        {
+          icon: 'scroll-text',
+          title: 'Audit log',
+          text: 'Every change an admin makes is on record.',
+        },
+        {
+          icon: 'lock',
+          title: 'Locked down',
+          text: 'Admin key or single sign-on, signed reports from your machines.',
+        },
+        {
+          icon: 'flask-conical',
+          title: 'Try it first',
+          text: 'One command starts a demo with made-up data.',
+        },
+        {
+          icon: 'sun-moon',
+          title: 'Light and dark',
+          text: 'Follows your system, or your choice.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'Python, FastAPI, React, SQLite'],
+        ['Runs on', 'Docker, or straight from source'],
+        ['Providers', '16'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer dark />
+</Base>
+
+<style is:global>
+  .rwb .tilt {
+    transform: rotateX(24deg) rotateY(20deg) rotateZ(-5deg) scale(0.9);
+  }
+  .rwb .tilt .full {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+    filter: brightness(0.55);
+  }
+  .w-use .bars {
+    margin-top: 1.2rem;
+    border-radius: 8px;
+  }
+  .w-use .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--pm);
+    margin-top: 0.8rem;
+  }
+  .w-use .legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    margin-right: 0.45rem;
+  }
+  .w-fleet:has(#rf:checked) .no {
+    display: none;
+  }
+  .w-fleet:has(#rf:checked) .yesd {
+    display: block;
+  }
+  .w-fleet:has(#rf:checked) .go .yesd {
+    display: flex;
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+// A capture tilted back, with parts of it lifted out. The lift follows the scroll
+// where the browser supports it; elsewhere the parts are already up.
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
+interface Part {
+  /** x, y, width, height in percent of the capture. */
+  at: [number, number, number, number];
+  /** How far it is lifted, in px. */
+  z: number;
+  title: string;
+  text: string;
+}
+interface Props {
+  image: ImageMetadata;
+  parts: Part[];
+  /** `lt` for a light capture, plus the page's own tilt class if it has one. */
+  class?: string;
+}
+const { image, parts, class: cls } = Astro.props;
+const { src } = await getImage({ src: image, width: 2000, format: 'webp' });
+const ratio = image.width / image.height;
+const bg = `background-image:url(${src});`;
+---
+
+<div class:list={['scene', cls]}>
+  <div class="tilt">
+    <div class="full" style={bg}></div>
+    {parts.map(({ at: [x, y, w, h], z, title }, i) => (
+      <div class="pc" style={`left:${x}%;top:${y}%;width:${w}%;--z:${z}px`}>
+        <div
+          class="fr"
+          role="img"
+          aria-label={title}
+          style={`${bg}aspect-ratio:${((w * ratio) / h).toFixed(3)};background-size:${(10000 / w).toFixed(2)}% auto;background-position:${((x / (100 - w)) * 100).toFixed(2)}% ${((y / (100 - h)) * 100).toFixed(2)}%`}
+        />
+        <u>{i + 1}</u>
+      </div>
+    ))}
+  </div>
+</div>
+<ol class="caps">
+  {parts.map((p, i) => (
+    <li>
+      <u>{i + 1}</u>
+      <h3>{p.title}</h3>
+      <p>{p.text}</p>
+    </li>
+  ))}
+</ol>

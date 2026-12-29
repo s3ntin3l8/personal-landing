@@ -1,0 +1,17 @@
+---
+// Script-free tabs: while input #id is checked, every [data-on] inside `scope`
+// that does not list the id is hidden. `scope` is a class on an ancestor of both.
+interface Props {
+  scope: string;
+  ids: string[];
+}
+const { scope, ids } = Astro.props;
+const css = ids
+  .map(
+    (id) =>
+      `.${scope}:has(#${id}:checked) [data-on]:not([data-on~=${id}]){display:none}`,
+  )
+  .join('');
+---
+
+<style is:inline set:html={css}></style>

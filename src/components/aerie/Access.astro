@@ -1,0 +1,81 @@
+---
+// The portal as the owner sees it and as the family does.
+import Panel from '../Panel.astro';
+import Tabs from '../Tabs.astro';
+
+// name, what it is for, hue, whether the family sees it too
+const services: [string, string, number, boolean][] = [
+  ['Plex', 'Streaming', 5, true],
+  ['Audiobookshelf', 'Audiobooks', 235, true],
+  ['Overseerr', 'Requests', 95, true],
+  ['Sonarr', 'Series', 160, false],
+  ['Radarr', 'Films', 285, false],
+  ['Prowlarr', 'Indexers', 205, false],
+  ['NZBGet', 'Downloads', 325, false],
+];
+---
+
+<Panel theme="t-ae" class="w-door">
+  <Tabs
+    slot="bar"
+    scope="w-door"
+    items={[
+      { id: 'ab1', label: 'What you see' },
+      { id: 'ab2', label: 'What your family sees' },
+    ]}
+  />
+  <ul class="svc">
+    {services.map(([name, use, h, family]) => (
+      <li data-on={family ? 'ab1 ab2' : 'ab1'}>
+        <i style={`--h:${h}`}>{name[0]}</i>
+        <b>{name}</b>
+        <small>{use}</small>
+      </li>
+    ))}
+  </ul>
+</Panel>
+
+<style is:global>
+  .w-door .svc {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    min-height: 408px;
+    align-content: start;
+  }
+  .w-door .svc li {
+    background: var(--ps);
+    border-radius: 16px;
+    padding: 1rem;
+  }
+  .w-door .svc i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: #fff;
+    background: hsl(var(--h) 45% 42%);
+    margin-bottom: 0.6rem;
+  }
+  .w-door .svc b {
+    display: block;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+  @media (max-width: 860px) {
+    .w-door .svc {
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
+      gap: 0.6rem;
+    }
+    .w-door .svc li {
+      padding: 0.8rem 0.7rem;
+    }
+    .w-door .svc b {
+      font-size: 0.9375rem;
+      letter-spacing: -0.02em;
+    }
+  }
+</style>

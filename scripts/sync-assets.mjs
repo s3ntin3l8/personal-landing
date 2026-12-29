@@ -1,156 +1,45 @@
-// Refreshes the app screenshots and loops from each app's own reproducible
-// capture pipeline (`make screenshots-landing OUT=<dir>` in every app repo),
-// all built on an isolated throwaway demo instance with synthetic data.
+// Copies the app screenshots listed in captures.mjs out of the app repos.
 //
 //   npm run assets:sync                 # every app
 //   npm run assets:sync -- pocket runway
 //
-// An app marked `contract: true` below is also checked against the landing
-// contract (scripts/landing-contract.mjs): names, sizes, complete loops.
-//
-// Repos are found next to this one (../<repo>) unless overridden, e.g.
-// POCKET_REPO=/path/to/checkout. Stills land in src/assets/shots/<app>/ (Astro
-// optimises them), loops in public/media/. src/data/assets.manifest.json records
-// which commit of each app produced them.
-import { execFileSync, spawnSync } from 'node:child_process';
-import {
-  copyFile,
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  rm,
-  writeFile,
-} from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+// Repos are found next to this one, or under PROJECTS_DIR. Files are read from the
+// repo's origin/main as last fetched, so a dirty or outdated checkout cannot leak in.
+// src/data/captures.json records the commit each app's files came from.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APPS } from './landing-apps.mjs';
-import { checkDelivery, pngSize } from './landing-contract.mjs';
+import { CAPTURES } from './captures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PROJECTS = path.resolve(ROOT, '..');
-
-const LOOP_EXT = new Set(['.webm', '.mp4', '.jpg']);
+const PROJECTS = process.env.PROJECTS_DIR ?? path.resolve(ROOT, '..');
+const RECORD = path.join(ROOT, 'src/data/captures.json');
+const REF = 'origin/main';
 
 const wanted = process.argv.slice(2);
-const selected = wanted.length > 0 ? wanted : Object.keys(APPS);
-for (const id of selected)
-  if (!APPS[id]) throw new Error(`unknown app "${id}"`);
+for (const id of wanted)
+  if (!CAPTURES[id]) throw new Error(`unknown app "${id}"`);
 
-const manifestPath = path.join(ROOT, 'src/data/assets.manifest.json');
-// Read without a separate existence check, so nothing can swap the file
-// between the check and the read (CodeQL js/file-system-race).
-const manifest = await readFile(manifestPath, 'utf8').then(
-  JSON.parse,
-  (err) => {
-    if (err.code === 'ENOENT') return {};
-    throw err;
-  },
-);
-
-for (const id of selected) {
-  const { repo, env, target = 'screenshots-landing', contract } = APPS[id];
-  const dir = process.env[env] ?? path.join(PROJECTS, repo);
-  if (!existsSync(path.join(dir, 'Makefile'))) {
-    console.warn(`[sync] ${id}: no checkout at ${dir}; skipping`);
-    continue;
-  }
-  const out = await mkdtemp(path.join(tmpdir(), `landing-${id}-`));
-  console.log(`[sync] ${id}: capturing from ${dir}`);
-  const res = spawnSync('make', [target, `OUT=${out}`], {
-    cwd: dir,
-    stdio: 'inherit',
-  });
-  if (res.status !== 0) {
-    await rm(out, { recursive: true, force: true });
-    throw new Error(
-      `${id}: make ${target} failed` +
-        (res.error ? `: ${res.error.message}` : ` (exit ${res.status})`),
-    );
-  }
-
-  const files = (await readdir(out)).filter((f) => !f.startsWith('.'));
-  if (contract) {
-    // Any failure here (an unreadable PNG as much as a breach) must leave no temp dir behind.
-    try {
-      const delivered = await Promise.all(
-        files.map(async (name) => {
-          if (!name.endsWith('.png')) return { name };
-          try {
-            return {
-              name,
-              size: pngSize(await readFile(path.join(out, name))),
-            };
-          } catch (err) {
-            throw new Error(`${name}: ${err.message}`);
-          }
-        }),
-      );
-      const problems = checkDelivery(delivered);
-      if (problems.length)
-        throw new Error(
-          `the capture breaks the landing contract:\n  - ${problems.join('\n  - ')}`,
-        );
-    } catch (err) {
-      await rm(out, { recursive: true, force: true });
-      throw new Error(`${id}: ${err.message}`);
-    }
-  }
-  const shotsDir = path.join(ROOT, 'src/assets/shots', id);
-  const mediaDir = path.join(ROOT, 'public/media');
-  await mkdir(shotsDir, { recursive: true });
-  await mkdir(mediaDir, { recursive: true });
-  for (const file of files) {
-    const ext = path.extname(file);
-    if (file.endsWith('.png'))
-      await copyFile(path.join(out, file), path.join(shotsDir, file));
-    else if (LOOP_EXT.has(ext))
-      await copyFile(
-        path.join(out, file),
-        path.join(mediaDir, `${id}-${file}`),
-      );
-  }
-  await rm(out, { recursive: true, force: true });
-
-  const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], {
-    cwd: dir,
-  })
-    .toString()
-    .trim();
-  manifest[id] = {
-    commit,
-    capturedAt: new Date().toISOString().slice(0, 10),
-    files,
-  };
-  // Written per app, so a later app's failure can't leave files on disk that
-  // the manifest doesn't account for.
-  await writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(`[sync] ${id}: ${files.length} files from ${commit}`);
+const record = JSON.parse(readFileSync(RECORD, 'utf8'));
+for (const id of wanted.length ? wanted : Object.keys(CAPTURES)) {
+  const { repo, files } = CAPTURES[id];
+  const git = (...args) =>
+    execFileSync('git', ['-C', path.join(PROJECTS, repo), ...args], {
+      maxBuffer: 64 * 1024 * 1024,
+    });
+  // Everything is read before anything is written, so a missing file cannot leave
+  // captures of two different commits behind.
+  const commit = git('rev-parse', '--short=9', REF).toString().trim();
+  const read = files.map((file) => [
+    file,
+    git('show', `${commit}:docs/screenshots/${file}`),
+  ]);
+  const out = path.join(ROOT, 'src/assets/captures', id);
+  mkdirSync(out, { recursive: true });
+  for (const [file, data] of read) writeFileSync(path.join(out, file), data);
+  record[id] = commit;
+  console.log(`${id}: ${files.length} files from ${repo}@${record[id]}`);
 }
-
-// Match the repo's formatting so `npm run check` passes without a manual step.
-execFileSync(path.join(ROOT, 'node_modules/.bin/prettier'), [
-  '--write',
-  manifestPath,
-]);
-
-// Keep only the stills the page actually imports; the rest of each capture set
-// stays reproducible from the app repos and needn't live in this one.
-const sources = execFileSync(
-  'git',
-  ['grep', '-h', 'assets/shots/', '--', 'src'],
-  {
-    cwd: ROOT,
-  },
-).toString();
-for (const id of Object.keys(APPS)) {
-  const dir = path.join(ROOT, 'src/assets/shots', id);
-  if (!existsSync(dir)) continue;
-  for (const file of await readdir(dir))
-    if (!sources.includes(`shots/${id}/${file}`)) {
-      await rm(path.join(dir, file));
-      console.log(`[sync] pruned unused ${id}/${file}`);
-    }
-}
+for (const id of Object.keys(record)) if (!CAPTURES[id]) delete record[id];
+writeFileSync(RECORD, `${JSON.stringify(record, null, 2)}\n`);

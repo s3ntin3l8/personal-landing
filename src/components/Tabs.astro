@@ -1,0 +1,29 @@
+---
+import States from './States.astro';
+interface Props {
+  /** Class of the panel whose [data-on] parts these tabs switch. */
+  scope: string;
+  items: { id: string; label: string }[];
+  /** Id of the tab that starts selected; defaults to the first. */
+  start?: string;
+  class?: string;
+}
+const { scope, items, start = items[0]!.id, class: cls = 'tabs' } = Astro.props;
+---
+
+<States scope={scope} ids={items.map((i) => i.id)} />
+<div class={cls}>
+  {items.map((i) => (
+    <Fragment>
+      <input
+        class="st"
+        type="radio"
+        name={`${scope}-tabs`}
+        id={i.id}
+        aria-label={i.label}
+        checked={i.id === start}
+      />
+      <label for={i.id}>{i.label}</label>
+    </Fragment>
+  ))}
+</div>

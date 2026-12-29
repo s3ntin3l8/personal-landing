@@ -1,0 +1,26 @@
+---
+import Panel from '../Panel.astro';
+import Icon from '../Icon.astro';
+---
+
+<Panel theme="t-bd" class="w-chat">
+  <Fragment slot="bar">
+    <p class="kl">Claude</p>
+    <p class="kl soft">Connected to branchDAM</p>
+  </Fragment>
+  <div class="chat">
+    <p class="q">Where does DSC01101_proxy.mp4 come from?</p>
+    <p class="a">
+      Probably from <b>DSC01101_edit.jpg</b>, but only with 60% confidence. It’s
+      waiting in your review queue.
+    </p>
+    <p class="q">And the edit?</p>
+    <p class="a">
+      From the RAW <b>DSC01101.ARW</b>, at 95%.
+    </p>
+    <p class="tool">
+      <Icon name="git-fork" />
+      Looked up: lineage
+    </p>
+  </div>
+</Panel>

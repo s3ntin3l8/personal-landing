@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import AppName from '../components/AppName.astro';
+import Exploded from '../components/Exploded.astro';
+import Split from '../components/Split.astro';
+import Phones from '../components/Phones.astro';
+import More from '../components/More.astro';
+import Find from '../components/branchdam/Find.astro';
+import Route from '../components/branchdam/Route.astro';
+import FreeUp from '../components/branchdam/FreeUp.astro';
+import Chat from '../components/branchdam/Chat.astro';
+import audit from '../assets/captures/branchdam/audit-queue-light-desktop.png';
+import review from '../assets/captures/branchdam-mobile/audit-queue.png';
+import sync from '../assets/captures/branchdam-mobile/sync-status.png';
+import { appById } from '../data/apps';
+
+const app = appById('branchdam');
+---
+
+<Base title={`${app.name} · Björn Hansen`} description={app.description}>
+  <Nav
+    links={[
+      { href: '#b-find', label: 'Search' },
+      { href: '#b-map', label: 'Places' },
+      { href: '#b-safe', label: 'Safety' },
+      { href: '#b-ask', label: 'Assistant' },
+      { href: '#b-more', label: 'More' },
+    ]}
+    source={app.source}
+  />
+  <main>
+    <section class="khero">
+      <AppName id="branchdam" />
+      <h1>
+        Every export
+        <br />
+        remembers its RAW.
+      </h1>
+      <p class="lede">
+        A media archive that knows which file was made from which.
+      </p>
+      <Exploded
+        image={audit}
+        class="lt"
+        parts={[
+          {
+            at: [18.3, 50.5, 25.8, 22],
+            z: 150,
+            title: 'Where it came from',
+            text: 'The file branchDAM thinks is the source.',
+          },
+          {
+            at: [44.9, 50.5, 25.5, 22],
+            z: 110,
+            title: 'The evidence',
+            text: 'Same name, same camera, same second, same picture.',
+          },
+          {
+            at: [71.6, 50.5, 25.8, 22],
+            z: 190,
+            title: 'What you exported',
+            text: 'The finished file that lost its history.',
+          },
+          {
+            at: [86.3, 43.4, 12, 5.4],
+            z: 230,
+            title: 'Your call',
+            text: 'Below the threshold, it asks. Your answer always wins.',
+          },
+        ]}
+      />
+    </section>
+    <Split
+      tone="grey"
+      id="b-find"
+      title="You remember the shot. Not the file name."
+      lede="So search for what you remember. All optional, and all on your own network."
+      points={[
+        {
+          icon: 'image',
+          title: 'By picture.',
+          text: 'Describe it, and get the frames that look like it.',
+        },
+        {
+          icon: 'audio-lines',
+          title: 'By word.',
+          text: 'Jump to the second in the clip where someone said it.',
+        },
+        {
+          icon: 'users',
+          title: 'By person.',
+          text: 'Faces are recognised in the originals, on your own server.',
+        },
+      ]}
+    >
+      <Find />
+    </Split>
+    <Split
+      id="b-map"
+      title="It knows where you stood. And where you flew."
+      lede="Locations come from the camera, or from the drone’s own flight log."
+      points={[
+        {
+          icon: 'map',
+          title: 'Everything on a map.',
+          text: 'Zoom into a place and see what you shot there.',
+        },
+        {
+          icon: 'arrow-down-to-line',
+          title: 'Passed on.',
+          text: 'An export can inherit place, camera and date from its RAW.',
+        },
+        {
+          icon: 'folder-heart',
+          title: 'Collections that fill themselves.',
+          text: 'Save a search, such as a trip or your best shots.',
+        },
+      ]}
+      flip
+    >
+      <Route />
+    </Split>
+    <Split
+      tone="grey"
+      id="b-safe"
+      title={'Clear your phone.\nKeep your photos.'}
+      lede="Deleting is the one thing an archive must not get wrong."
+      points={[
+        {
+          icon: 'shield-check',
+          title: 'Checked, not assumed.',
+          text: 'The phone asks the server first, every time.',
+        },
+        {
+          icon: 'trash-2',
+          title: '30 days to change your mind.',
+          text: 'Deleted files wait in the trash before they’re gone.',
+        },
+        {
+          icon: 'archive',
+          title: 'Originals stay original.',
+          text: 'Edits hang off a RAW. They never replace it.',
+        },
+      ]}
+    >
+      <FreeUp />
+    </Split>
+    <Split
+      tone="dark"
+      id="b-ask"
+      title="Let Claude do the filing."
+      lede="Connect an assistant to search your library and help with the boring part."
+      points={[
+        {
+          icon: 'search',
+          title: 'It can look.',
+          text: 'Search files, explain where one came from, view thumbnails.',
+        },
+        {
+          icon: 'tags',
+          title: 'It can describe.',
+          text: 'Add the tags and captions you never get around to.',
+        },
+        {
+          icon: 'key-round',
+          title: 'You set the limits.',
+          text: 'Each connection only gets the rights you give it.',
+        },
+      ]}
+      flip
+    >
+      <Chat />
+    </Split>
+    <Phones
+      title="Review from the sofa."
+      lede="The companion app backs up your camera roll and brings the review queue along."
+      shots={[
+        { image: review, alt: 'Reviewing a link in the branchDAM app' },
+        { image: sync, alt: 'Sync status in the branchDAM app' },
+      ]}
+    />
+    <More
+      id="branchdam"
+      tone="grey"
+      anchor="b-more"
+      items={[
+        {
+          icon: 'clapperboard',
+          title: 'Reads edit projects',
+          text: 'DaVinci Resolve, Final Cut and EDL files are proof, not a guess.',
+        },
+        {
+          icon: 'images',
+          title: 'Plays well with Immich',
+          text: 'Finished exports show up there for easy browsing.',
+        },
+        {
+          icon: 'layers',
+          title: 'Bursts, stacked',
+          text: 'Timelapses and panoramas count as one shot.',
+        },
+        {
+          icon: 'star',
+          title: 'Quality scores',
+          text: 'A hint which of the forty frames is the good one.',
+        },
+        {
+          icon: 'folder-tree',
+          title: 'Files itself',
+          text: 'Folders and names follow your own pattern.',
+        },
+        {
+          icon: 'text',
+          title: 'Summaries',
+          text: 'Optional chapters for long recordings, from a model you choose.',
+        },
+        {
+          icon: 'hard-drive',
+          title: 'Card to archive',
+          text: 'A desktop agent imports memory cards, even offline.',
+        },
+        {
+          icon: 'users',
+          title: 'More than one user',
+          text: 'See who added what, and share a collection.',
+        },
+      ]}
+      spec={[
+        ['Built with', 'Go, SQLite, React'],
+        ['Runs on', 'Docker'],
+        ['Companions', 'Android, iOS and desktop'],
+        ['Licence', 'AGPL-3.0'],
+      ]}
+    />
+  </main>
+  <Footer />
+</Base>

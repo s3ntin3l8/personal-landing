@@ -1,0 +1,305 @@
+---
+// A screenshot, file or live sync on the left, the draft it becomes on the right.
+import Icon from '../Icon.astro';
+import Tabs from '../Tabs.astro';
+
+interface Row {
+  icon: string;
+  title: string;
+  sub: string;
+  amount: string;
+  up?: boolean;
+}
+const drafts: Record<string, Row[]> = {
+  k1: [
+    {
+      icon: 'download',
+      title: 'Savings plan · VWCE',
+      sub: '15 Sep · 0.957 × €109.60',
+      amount: '−€104.89',
+    },
+  ],
+  k2: [
+    {
+      icon: 'coins',
+      title: 'Coupon · SBR015T2',
+      sub: '10 Sep · Savings bond',
+      amount: '+IDR 562,500',
+      up: true,
+    },
+    {
+      icon: 'arrow-up',
+      title: 'Loan repayment',
+      sub: '5 Oct · Pegadaian Gold',
+      amount: '−IDR 1,120,000',
+    },
+  ],
+  k3: [
+    {
+      icon: 'download',
+      title: 'Savings plan · VWCE',
+      sub: '16 Aug · 0.8416 × €108.43',
+      amount: '−€91.25',
+    },
+    {
+      icon: 'download',
+      title: 'Savings plan · VWCE',
+      sub: '16 Aug · 3 × €116.00',
+      amount: '−€348.00',
+    },
+  ],
+};
+---
+
+<div class="dv kimp">
+  <div class="dbar">
+    <Tabs
+      scope="kimp"
+      class="ktabs"
+      items={[
+        { id: 'k1', label: 'Screenshot' },
+        { id: 'k2', label: 'CSV or PDF' },
+        { id: 'k3', label: 'Live sync' },
+      ]}
+    />
+  </div>
+  <div class="flow">
+    <div>
+      <div data-on="k1">
+        <div class="snap">
+          <small>Trade Republic</small>
+          <b>Savings plan executed</b>
+          <dl>
+            <dt>Vanguard FTSE All-World</dt>
+            <dd>VWCE</dd>
+            <dt>Shares</dt>
+            <dd>0.957</dd>
+            <dt>Price</dt>
+            <dd>€109.60</dd>
+            <dt>Total</dt>
+            <dd>€104.89</dd>
+          </dl>
+        </div>
+      </div>
+      <div data-on="k2">
+        <div class="snap paper">
+          <small>statement.pdf</small>
+          <i />
+          <i />
+          <b>Coupon SBR015T2</b>
+          <i />
+          <i />
+          <b>Loan repayment, gold</b>
+          <i />
+        </div>
+      </div>
+      <div data-on="k3">
+        <div class="snap sync">
+          <p>
+            <b>Trade Republic</b>
+            <small>Approve on your phone</small>
+          </p>
+          <p>
+            <b>Interactive Brokers</b>
+            <small>Synced with a report token</small>
+          </p>
+        </div>
+      </div>
+    </div>
+    <Icon name="arrow-right" />
+    <div class="book">
+      <p class="kl">Draft</p>
+      {Object.entries(drafts).map(([id, rows]) => (
+        <ul data-on={id}>
+          {rows.map((r) => (
+            <li class={r.up ? 'up' : undefined}>
+              <i class="tx">
+                <Icon name={r.icon} />
+              </i>
+              <span>
+                <b>{r.title}</b>
+                <small>{r.sub}</small>
+              </span>
+              <b class="amt">{r.amount}</b>
+            </li>
+          ))}
+        </ul>
+      ))}
+      <input
+        class="st"
+        type="checkbox"
+        id="kok"
+        aria-label="Drafts confirmed"
+      />
+      <label class="kbtn" for="kok">
+        <span class="no">Confirm</span>
+        <span class="yesd">
+          <Icon name="check" />
+          Booked
+        </span>
+      </label>
+    </div>
+  </div>
+  <span class="pill p1">
+    <Icon name="copy-check" />
+    Duplicates get flagged
+  </span>
+</div>
+
+<style is:global>
+  .dv .ktabs {
+    display: flex;
+    border: 1px solid #77776f;
+    border-radius: 99px;
+    padding: 3px;
+  }
+  .dv .ktabs label {
+    padding: 0 1.1rem;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    border-radius: 99px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .dv .ktabs input:checked + label {
+    background: #0c0c0c;
+    color: #fff;
+  }
+  .dv .ktabs:has(:focus-visible),
+  .dv .kbtn:has(:focus-visible),
+  .dv #kok:focus-visible + .kbtn {
+    outline: 3px solid var(--sig);
+    outline-offset: 3px;
+  }
+  .dv .flow {
+    display: grid;
+    grid-template-columns: 172px auto minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    min-height: 300px;
+  }
+  .dv .flow > .lu {
+    color: #77776f;
+  }
+  .dv .snap {
+    background: #efefea;
+    border-radius: 18px;
+    padding: 1.2rem 1.1rem;
+    min-height: 250px;
+  }
+  .dv .snap dl {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.9688rem;
+  }
+  .dv .snap dt {
+    color: #5d5d58;
+  }
+  .dv .snap dt:first-child {
+    color: #0c0c0c;
+  }
+  .dv .snap dd {
+    text-align: right;
+  }
+  .dv .paper {
+    background: #fff;
+    border-radius: 4px;
+    box-shadow:
+      0 10px 24px -8px rgb(0 0 0 / 0.3),
+      0 0 0 1px rgb(0 0 0 / 0.08);
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .dv .paper i {
+    height: 7px;
+    background: #e3e3dd;
+    border-radius: 4px;
+  }
+  .dv .paper i:nth-of-type(even) {
+    width: 70%;
+  }
+  .dv .sync {
+    display: grid;
+    gap: 0.8rem;
+    align-content: center;
+    padding: 0.9rem;
+  }
+  .dv .sync p {
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+  }
+  .dv .book li {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid #e3e3dd;
+  }
+  .dv .book ul {
+    margin-top: 0.6rem;
+  }
+  .dv .tx {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #efefea;
+    border-radius: 10px;
+    flex: none;
+  }
+  .dv .book small {
+    font-size: 0.875rem;
+  }
+  .dv .kbtn {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    margin-top: 0.6rem;
+    border-radius: 99px;
+    background: #0c0c0c;
+    color: #fff;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      transform 0.1s;
+  }
+  .dv .kbtn:active {
+    transform: scale(0.97);
+  }
+  .kimp:has(#kok:checked) .kbtn {
+    background: #0a6b2d;
+  }
+  .kimp:has(#kok:checked) .no {
+    display: none;
+  }
+  .kimp:has(#kok:checked) .yesd {
+    display: flex;
+  }
+  @media (max-width: 860px) {
+    .dv .flow {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .dv .flow > .lu {
+      transform: rotate(90deg);
+      margin: auto;
+    }
+    .dv .snap {
+      min-height: 0;
+    }
+    .dv .ktabs {
+      width: 100%;
+    }
+    .dv .ktabs label {
+      flex: 1;
+      justify-content: center;
+      padding: 0 0.4rem;
+      font-size: 0.9688rem;
+    }
+  }
+</style>

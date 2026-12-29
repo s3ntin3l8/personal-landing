@@ -1,0 +1,19 @@
+---
+// A lucide icon, inlined at build time. `name` is the file name on lucide.dev.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  name: string;
+}
+const file = path.join(
+  process.cwd(),
+  'node_modules/lucide-static/icons',
+  `${Astro.props.name}.svg`,
+);
+const inner = readFileSync(file, 'utf8')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '');
+---
+
+<svg class="lu" viewBox="0 0 24 24" aria-hidden="true" set:html={inner} />

@@ -1,0 +1,85 @@
+---
+import Panel from '../Panel.astro';
+import Tabs from '../Tabs.astro';
+
+const docs = [
+  {
+    id: 'sb1',
+    label: 'Refusal',
+    meaning: 'They keep the €2,400 deposit and blame damage to the floor.',
+    todo: 'Reply in writing by 12 March.',
+    money: 'They want €367.23 for their lawyer.',
+  },
+  {
+    id: 'sb2',
+    label: 'Hearing',
+    meaning: 'The court wants to hear both sides about the floor.',
+    todo: 'Be there on 16 June, and bring the handover record.',
+    money: 'Nothing due with this letter.',
+  },
+  {
+    id: 'sb3',
+    label: 'Expert',
+    meaning: 'The scratches are normal wear, not damage.',
+    todo: 'Comment on the report within three weeks.',
+    money: 'An advance of €600 for the expert.',
+  },
+];
+---
+
+<Panel
+  theme="t-sa"
+  class="w-sum"
+  pill={{ icon: 'cpu', text: 'Written on your machine' }}
+>
+  <Tabs slot="bar" scope="w-sum" items={docs} />
+  {docs.map((d) => (
+    <dl class="three" data-on={d.id}>
+      <div>
+        <dt class="x0">Meaning</dt>
+        <dd>{d.meaning}</dd>
+      </div>
+      <div>
+        <dt class="x1">To do</dt>
+        <dd>{d.todo}</dd>
+      </div>
+      <div>
+        <dt class="x2">Money</dt>
+        <dd>{d.money}</dd>
+      </div>
+    </dl>
+  ))}
+</Panel>
+
+<style is:global>
+  .w-sum .three {
+    display: grid;
+    gap: 0.9rem;
+    min-height: 250px;
+  }
+  .w-sum .three div {
+    display: grid;
+    grid-template-columns: 5.6rem 1fr;
+    gap: 1rem;
+    background: var(--ps);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+  }
+  .w-sum .three dt {
+    font-weight: 600;
+  }
+  .w-sum .x0 {
+    color: #35575f;
+  }
+  .w-sum .x1 {
+    color: #8a5200;
+  }
+  .w-sum .x2 {
+    color: #0a6b2d;
+  }
+  @media (max-width: 860px) {
+    .w-sum .three div {
+      grid-template-columns: 4.6rem 1fr;
+    }
+  }
+</style>

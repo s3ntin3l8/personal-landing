@@ -1,0 +1,71 @@
+---
+import Panel from '../Panel.astro';
+---
+
+<Panel
+  theme="t-bd"
+  class="w-route"
+  pill={{ icon: 'plane', text: 'Read from the drone' }}
+>
+  <Fragment slot="bar">
+    <p class="kl">Reykjavík, Iceland</p>
+    <p class="kl soft">64.1466, −21.9426</p>
+  </Fragment>
+  <div class="map">
+    <svg viewBox="0 0 600 260" aria-hidden="true">
+      <path
+        class="grid"
+        d="M0 65H600M0 130H600M0 195H600M100 0V260M200 0V260M300 0V260M400 0V260M500 0V260"
+      />
+      <path class="fly" d="M150 205L440 60" />
+      <circle cx="150" cy="205" r="11" />
+      <circle class="e" cx="440" cy="60" r="11" />
+    </svg>
+  </div>
+  <dl class="tri">
+    <div>
+      <dt>Distance</dt>
+      <dd>177 m</dd>
+    </div>
+    <div>
+      <dt>Highest point</dt>
+      <dd>42 m</dd>
+    </div>
+    <div>
+      <dt>Source</dt>
+      <dd>DJI flight log</dd>
+    </div>
+  </dl>
+</Panel>
+
+<style is:global>
+  .w-route .map {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #e4ebea;
+    margin-bottom: 1.2rem;
+  }
+  .w-route .map svg {
+    display: block;
+    width: 100%;
+  }
+  .w-route .grid {
+    stroke: #cfdad8;
+    fill: none;
+  }
+  .w-route .fly {
+    stroke: var(--sig);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 1 12;
+    fill: none;
+  }
+  .w-route circle {
+    fill: #4b43d6;
+    stroke: #fff;
+    stroke-width: 4;
+  }
+  .w-route circle.e {
+    fill: var(--sig);
+  }
+</style>

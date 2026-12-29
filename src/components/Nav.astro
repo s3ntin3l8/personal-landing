@@ -1,0 +1,23 @@
+---
+interface Props {
+  links: { href: string; label: string }[];
+  source: string;
+  sourceLabel?: string;
+  dark?: boolean;
+}
+const { links, source, sourceLabel = 'Source', dark = false } = Astro.props;
+---
+
+<nav class:list={['nav', dark && 'navd']} aria-label="Main">
+  <a class="me" href="/">
+    Björn Hansen
+  </a>
+  <span>
+    {links.map((l) => (
+      <a href={l.href}>{l.label}</a>
+    ))}
+  </span>
+  <a class="gh" href={source}>
+    {sourceLabel}
+  </a>
+</nav>

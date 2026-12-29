@@ -1,0 +1,73 @@
+---
+import Panel from '../Panel.astro';
+import Tabs from '../Tabs.astro';
+import Icon from '../Icon.astro';
+
+const steps = [
+  {
+    id: 'bb1',
+    label: 'Upload',
+    icon: 'cloud-upload',
+    title: 'The photo goes to your archive.',
+    text: 'Straight from the camera roll, in the background.',
+  },
+  {
+    id: 'bb2',
+    label: 'Check',
+    icon: 'fingerprint-pattern',
+    title: 'The server checks its own copy.',
+    text: 'Same fingerprint, right place, not in the trash. An upload alone isn’t enough.',
+  },
+  {
+    id: 'bb3',
+    label: 'Free up',
+    icon: 'smartphone',
+    title: 'Only now can the phone let go.',
+    text: 'The original stays in your archive.',
+  },
+];
+---
+
+<Panel theme="t-bd" class="w-safe">
+  <p class="kl" slot="bar">
+    Free up space
+  </p>
+  <Tabs scope="w-safe" items={steps} start="bb2" />
+  {steps.map((s) => (
+    <div class="stage" data-on={s.id}>
+      <Icon name={s.icon} />
+      <h3>{s.title}</h3>
+      <p>{s.text}</p>
+    </div>
+  ))}
+</Panel>
+
+<style is:global>
+  .w-safe .stage {
+    background: var(--ps);
+    border-radius: 18px;
+    padding: 1.6rem 1.6rem 1.7rem;
+    margin-top: 1.1rem;
+    min-height: 206px;
+  }
+  .w-safe .stage .lu {
+    width: 38px;
+    height: 38px;
+    color: var(--pa);
+    stroke-width: 1.6;
+    margin-bottom: 0.9rem;
+  }
+  .w-safe .stage h3 {
+    font-size: 1.4rem;
+    letter-spacing: -0.02em;
+  }
+  .w-safe .stage p {
+    color: var(--pm);
+    margin-top: 0.35rem;
+  }
+  @media (max-width: 860px) {
+    .w-safe .stage {
+      min-height: 236px;
+    }
+  }
+</style>
